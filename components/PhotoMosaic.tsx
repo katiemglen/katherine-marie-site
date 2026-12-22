@@ -11,6 +11,9 @@ interface MosaicItem {
   mood?: { emoji: string; label: string };
 }
 
+// Indices hidden below the md breakpoint (mobile): tile 8 plus the whole second half (10-17)
+const MOBILE_HIDDEN = new Set([8, 10, 11, 12, 13, 14, 15, 16, 17]);
+
 export default function PhotoMosaic({ images }: { images: MosaicItem[] }) {
   return (
     <section className="px-1 md:px-2 py-12 md:py-20 photo-enhanced" style={{ background: 'var(--section-alt-bg)' }}>
@@ -20,10 +23,13 @@ export default function PhotoMosaic({ images }: { images: MosaicItem[] }) {
       >
         {images.map((item, i) => {
           const tall = i % 4 === 0 || i % 7 === 3;
+          // Mobile shows half the collage (9 of 18). Tile 8 is skipped on phones only so the
+          // 2-column mobile grid ends flush with no hanging tile; desktop keeps every tile.
+          const hideOnMobile = MOBILE_HIDDEN.has(i);
           return (
             <TiltCard
               key={item.slug + i}
-              className={`relative overflow-hidden ${tall ? 'row-span-2' : ''}`}
+              className={`relative overflow-hidden ${tall ? 'row-span-2' : ''} ${hideOnMobile ? 'hidden md:block' : ''}`}
             >
               <Link
                 href={`/posts/${item.slug}`}

@@ -3,11 +3,9 @@ import { wpImage, IMG_SIZES } from "@/lib/optimizeImage";
 import { r2Image } from "@/lib/r2";
 import HomeHero from "@/components/HomeHero";
 import TripSplitScreen from "@/components/TripSplitScreen";
-import FeaturedStory from "@/components/FeaturedStory";
 import PhotoMosaic from "@/components/PhotoMosaic";
 import RecentStrip from "@/components/RecentStrip";
 import ClosingCTA from "@/components/ClosingCTA";
-import SubscribeSection from "@/components/SubscribeSection";
 import KatieQuotes from "@/components/KatieQuotes";
 import FloatingEmoji from "@/components/FloatingEmoji";
 
@@ -46,9 +44,6 @@ export default function Home() {
       days: 28,
     },
   ];
-
-  // Featured story — Easter Sunday
-  const easterPost = posts.find((p) => p.slug === 'easter-sunday');
 
   // Photo mosaic — hand-curated nature, sunlight, adventure (no people)
   const mosaicPicks: Array<{ slug: string; imageIndex: number }> = [
@@ -115,18 +110,6 @@ export default function Home() {
       <FloatingEmoji emoji={['🌎', '📍', '🛣️']}>
         <TripSplitScreen trips={tripPanels} />
       </FloatingEmoji>
-      {easterPost && (
-        <FloatingEmoji emoji={['📖', '☀️', '🏖️']}>
-          <FeaturedStory
-            slug={easterPost.slug}
-            title={easterPost.title}
-            excerpt="Day 21: You know the trip is going well when you see the U.S. President on Easter Sunday less than 30 feet away from you..."
-            date={easterPost.date}
-            category="East Coast 2019"
-            image={wpImage(easterPost.images[0], IMG_SIZES.fullBleed)}
-          />
-        </FloatingEmoji>
-      )}
       <FloatingEmoji emoji={['📸', '🌿', '🌅']}>
         <PhotoMosaic images={mosaicData} />
       </FloatingEmoji>
@@ -136,7 +119,6 @@ export default function Home() {
       <FloatingEmoji emoji={['🆕', '👀', '🌟']}>
         <RecentStrip posts={recent} />
       </FloatingEmoji>
-      <SubscribeSection />
       <FloatingEmoji emoji={['🛤️', '🌄', '✦']}>
         <ClosingCTA image={closingImage} />
       </FloatingEmoji>
