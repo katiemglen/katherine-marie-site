@@ -4,6 +4,7 @@ import PostCard from "@/components/PostCard";
 import { StaggerGrid } from "@/components/AnimatedLanding";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ThailandItinerary from "@/components/ThailandItinerary";
 
 const TRIP_HEROES: Record<string, string> = {
   'west-coast-2016': r2Image('/images/hiking-in-a-spiritual-place/20161225_161554.jpg'),
@@ -93,12 +94,14 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
           </div>
       </section>
 
+      {slug === 'thailand-2027' && <ThailandItinerary />}
+
       {/* Post Grid */}
       <div className="max-w-5xl mx-auto px-6 py-16">
         {posts.length === 0 ? (
           <div className="text-center max-w-xl mx-auto py-8">
             <p className="text-sm tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--accent)' }}>
-              Coming Soon
+              {slug === 'thailand-2027' ? 'Stories Coming Soon' : 'Coming Soon'}
             </p>
             <h2
               className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl mb-4"
