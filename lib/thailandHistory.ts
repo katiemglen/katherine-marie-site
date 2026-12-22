@@ -86,7 +86,7 @@ export const CULTURE_GUIDE: CultureItem[] = [
     title: 'The wai greeting',
     thai: 'ไหว้',
     body:
-      'Thais greet each other by pressing their palms together at the chest and bowing slightly. The higher the hands, the more respect shown. A smile and a small wai back is always appreciated.',
+      'Thai people greet each other by pressing their palms together at the chest and bowing slightly. The higher the hands, the more respect shown. A smile and a small wai back is always appreciated.',
   },
   {
     emoji: '😄',
@@ -100,7 +100,7 @@ export const CULTURE_GUIDE: CultureItem[] = [
     title: 'Theravada Buddhism & wats',
     thai: 'วัด',
     body:
-      'Most Thais follow Theravada Buddhism, and nearly every community has a wat (temple). Dress modestly, cover shoulders and knees, slip off your shoes before entering, and never point your feet at a Buddha image.',
+      'Most Thai people follow Theravada Buddhism, and nearly every community has a wat (temple). Dress modestly, cover shoulders and knees, slip off your shoes before entering, and never point your feet at a Buddha image.',
   },
   {
     emoji: '👑',

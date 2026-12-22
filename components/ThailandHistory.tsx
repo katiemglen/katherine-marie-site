@@ -300,7 +300,7 @@ export default function ThailandHistory() {
       </h2>
       <div className="mt-4 space-y-3 text-base md:text-lg max-w-3xl leading-relaxed" style={{ color: 'var(--foreground)' }}>
         <p>
-          Thais call their country <strong>Mueang Thai</strong> (เมืองไทย), the <strong>&ldquo;Land of the Free.&rdquo;</strong>{' '}
+          Thai people call their country <strong>Mueang Thai</strong> (เมืองไทย), the <strong>&ldquo;Land of the Free.&rdquo;</strong>{' '}
           Thailand is the only country in Southeast Asia that was never colonized by a European power, and that
           independence helped its language, royal traditions and Buddhist way of life grow on their own terms.
         </p>
