@@ -26,7 +26,8 @@ async function sendWelcome(email: string, apiKey: string, from: string) {
   <h1 style="font-weight:normal;margin-top:24px">Welcome aboard! 🛤️</h1>
   <p style="font-family:Arial,sans-serif;line-height:1.6">Thank you for following along. Whenever a new story from Thailand or our road trips is posted on
   <a href="${site}" style="color:#E07A5F">katherine-marie.com</a>, we'll send you a short email so you never miss a mile.</p>
-  <p style="font-family:Arial,sans-serif;line-height:1.6">See you on the road,<br/>Katie</p>
+  <p style="font-family:Arial,sans-serif;line-height:1.6">Thank you for being a part of our journey! Chad and I appreciate all of you. ❤️</p>
+  <p style="font-family:Arial,sans-serif;line-height:1.6">Love and love,<br/>Katie and Chad</p>
   <p style="font-family:Arial,sans-serif;font-size:12px;color:#8a7d6b">You signed up at ${escapeHtml(site)}. If this wasn't you, just reply and we'll take you off the list.</p>
 </div>`;
   try {
