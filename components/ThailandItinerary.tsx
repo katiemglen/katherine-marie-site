@@ -3,6 +3,14 @@
 import { useMemo, useRef, useState } from 'react';
 import ThailandHistory from '@/components/ThailandHistory';
 import {
+  NEIGHBOR_MYANMAR_PATH,
+  NEIGHBOR_LAOS_PATH,
+  NEIGHBOR_CAMBODIA_PATH,
+  NEIGHBOR_MALAYSIA_PATH,
+  NEIGHBOR_VIETNAM_PATH,
+  THAILAND_PATH,
+} from '@/lib/thailandMapGeo';
+import {
   CHAPTERS,
   CHAPTER_FILTERS,
   MOTO_DAYS,
@@ -61,17 +69,6 @@ function VibeTags({ vibes }: { vibes: Vibe[] }) {
   );
 }
 
-/* Simplified outline of Thailand (north highlands, central plains, western
-   border bulge and the long southern peninsula). Stylized, not to scale. */
-const THAILAND_PATH =
-  'M112 28 L128 22 L140 34 L150 30 L160 44 L168 62 L162 80 L170 96 L182 104 L176 120 ' +
-  'L170 132 L196 140 L214 150 L214 170 L200 186 L206 206 L196 226 L190 250 L200 266 ' +
-  'L186 282 L170 292 L160 286 L150 296 L140 330 L128 360 L124 392 L118 420 L112 450 ' +
-  'L104 470 L96 486 L92 506 L96 522 L86 530 L78 520 L80 500 L74 478 L80 452 L76 430 ' +
-  'L84 404 L92 380 L100 356 L104 330 L96 312 L84 300 L70 292 L62 276 L74 262 L92 254 ' +
-  'L110 250 L120 236 L116 214 L124 196 L120 176 L110 160 L100 150 L86 140 L80 122 ' +
-  'L86 104 L80 86 L88 66 L96 48 Z';
-
 function RouteMap({
   activeStop,
   onSelect,
@@ -100,7 +97,7 @@ function RouteMap({
       viewBox="0 0 300 560"
       role="group"
       aria-label="Map of Thailand showing our route. Tap a stop to jump to that chapter."
-      className="w-full h-auto max-w-[320px] mx-auto select-none"
+      className="w-full h-auto max-w-[320px] mx-auto select-none rounded-xl overflow-hidden"
     >
       <defs>
         <linearGradient id="th-land" x1="0" y1="0" x2="0" y2="1">
@@ -108,26 +105,74 @@ function RouteMap({
           <stop offset="100%" stopColor="rgba(var(--accent-rgb), 0.08)" />
         </linearGradient>
       </defs>
-      {/* sea hints */}
-      <text x="236" y="330" fontSize="11" fill="var(--muted-text)" opacity="0.7" fontStyle="italic">
+      <defs>
+        <clipPath id="th-map-clip">
+          <rect x="0" y="0" width="300" height="560" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#th-map-clip)">
+        {/* sea */}
+        <rect x="0" y="0" width="300" height="560" fill="rgba(96, 146, 166, 0.11)" />
+        {/* neighboring countries, muted so Thailand stands out */}
+        {[
+          NEIGHBOR_MYANMAR_PATH,
+          NEIGHBOR_LAOS_PATH,
+          NEIGHBOR_CAMBODIA_PATH,
+          NEIGHBOR_MALAYSIA_PATH,
+          NEIGHBOR_VIETNAM_PATH,
+        ].map((d, i) => (
+          <path
+            key={'nb-' + i}
+            d={d}
+            fill="var(--section-alt-bg)"
+            stroke="var(--muted-text)"
+            strokeOpacity={0.38}
+            strokeWidth={0.6}
+            strokeLinejoin="round"
+          />
+        ))}
+        <path
+          d={THAILAND_PATH}
+          fill="url(#th-land)"
+          stroke="rgba(var(--accent-rgb), 0.75)"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* neighbor labels */}
+      {[
+        { text: 'MYANMAR', x: 30, y: 118 },
+        { text: 'LAOS', x: 222, y: 104 },
+        { text: 'CAMBODIA', x: 262, y: 290 },
+        { text: 'MALAYSIA', x: 160, y: 524 },
+      ].map((n) => (
+        <text
+          key={n.text}
+          x={n.x}
+          y={n.y}
+          textAnchor="middle"
+          fontSize="8.5"
+          letterSpacing="1.6"
+          fontWeight="600"
+          fill="var(--muted-text)"
+          opacity="0.6"
+        >
+          {n.text}
+        </text>
+      ))}
+      {/* sea labels */}
+      <text x="150" y="364" textAnchor="middle" fontSize="10" fill="var(--muted-text)" opacity="0.75" fontStyle="italic">
         Gulf of
       </text>
-      <text x="236" y="344" fontSize="11" fill="var(--muted-text)" opacity="0.7" fontStyle="italic">
+      <text x="150" y="376" textAnchor="middle" fontSize="10" fill="var(--muted-text)" opacity="0.75" fontStyle="italic">
         Thailand
       </text>
-      <text x="8" y="420" fontSize="11" fill="var(--muted-text)" opacity="0.7" fontStyle="italic">
+      <text x="24" y="420" textAnchor="middle" fontSize="10" fill="var(--muted-text)" opacity="0.75" fontStyle="italic">
         Andaman
       </text>
-      <text x="8" y="434" fontSize="11" fill="var(--muted-text)" opacity="0.7" fontStyle="italic">
+      <text x="24" y="432" textAnchor="middle" fontSize="10" fill="var(--muted-text)" opacity="0.75" fontStyle="italic">
         Sea
       </text>
-      <path
-        d={THAILAND_PATH}
-        fill="url(#th-land)"
-        stroke="rgba(var(--accent-rgb), 0.55)"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
       {segments.map((d, i) => (
         <path
           key={i}
@@ -189,6 +234,7 @@ function RouteMap({
               fontSize="12"
               fontWeight={active ? 700 : 600}
               fill="var(--heading-color)"
+              style={{ paintOrder: 'stroke', stroke: 'var(--background)', strokeWidth: 3, strokeLinejoin: 'round' }}
             >
               {s.label}
             </text>

@@ -12,6 +12,11 @@ interface TripPanel {
   days?: number;
   /** Optional custom line under the title (e.g. "Coming Soon"); defaults to "N Days · N Posts". */
   meta?: string;
+  /**
+   * Optional framing for a square cover photo on a wide banner: shows the whole photo
+   * centered (above the bottom label bar) over a soft blurred copy of itself.
+   */
+  framed?: boolean;
 }
 
 export default function TripSplitScreen({ trips, columns = 2 }: { trips: TripPanel[]; columns?: 1 | 2 }) {
@@ -25,7 +30,23 @@ export default function TripSplitScreen({ trips, columns = 2 }: { trips: TripPan
         >
           {/* Image (or a photo-free gradient panel until a trip has a cover photo) */}
           <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
-            {trip.coverImage ? (
+            {trip.coverImage && trip.framed ? (
+              <>
+                <img
+                  src={trip.coverImage}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-2xl brightness-[0.8] saturate-[1.1]"
+                />
+                <div className="absolute inset-x-0 top-0 bottom-[7.5rem] md:bottom-[8.25rem] flex justify-center">
+                  <img
+                    src={trip.coverImage}
+                    alt={trip.title}
+                    className="h-full w-auto aspect-square object-contain shadow-[0_0_40px_rgba(0,0,0,0.35)]"
+                  />
+                </div>
+              </>
+            ) : trip.coverImage ? (
               <img
                 src={trip.coverImage}
                 alt={trip.title}

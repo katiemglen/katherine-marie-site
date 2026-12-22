@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { r2Image } from '@/lib/r2';
+import { EAST_COAST_GEO, WEST_COAST_GEO } from '@/lib/roadTripMapGeo';
 import {
   ROAD_TRIP_SUMMARIES,
   ROAD_VIBES,
@@ -82,47 +83,124 @@ function InteractiveRouteMap({
     });
   }, [map.routeOrder, stopById]);
 
-  const gradId = `land-grad-${tripSlug}`;
+  const geo = tripSlug === 'east-coast-2019' ? EAST_COAST_GEO : WEST_COAST_GEO;
+  const gradId = 'land-grad-' + tripSlug;
+  const clipId = 'map-clip-' + tripSlug;
+  const [, , vbW, vbH] = geo.viewBox.split(' ').map(Number);
 
   return (
     <svg
-      viewBox={map.viewBox}
+      viewBox={geo.viewBox}
       role="group"
       aria-label={map.ariaLabel}
-      className="w-full h-auto max-w-[520px] mx-auto select-none block"
+      className="w-full h-auto mx-auto select-none block rounded-xl overflow-hidden"
+      style={{ maxWidth: 620 }}
     >
       <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="rgba(var(--accent-rgb), 0.22)" />
-          <stop offset="100%" stopColor="rgba(var(--accent-rgb), 0.08)" />
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(var(--accent-rgb), 0.30)" />
+          <stop offset="100%" stopColor="rgba(var(--accent-rgb), 0.16)" />
         </linearGradient>
+        <clipPath id={clipId}>
+          <rect x="0" y="0" width={vbW} height={vbH} />
+        </clipPath>
       </defs>
 
-      {map.landPaths.map((d, idx) => (
-        <path
-          key={idx}
-          d={d}
-          fill={idx === 0 ? `url(#${gradId})` : 'var(--background)'}
-          fillOpacity={idx === 0 ? 1 : 0.55}
-          stroke="rgba(var(--accent-rgb), 0.5)"
-          strokeWidth={idx === 0 ? '1.6' : '1.1'}
-          strokeLinejoin="round"
-        />
-      ))}
+      <g clipPath={'url(#' + clipId + ')'}>
+        {/* water */}
+        <rect x="0" y="0" width={vbW} height={vbH} fill="rgba(96, 146, 166, 0.13)" />
 
-      {map.waterLabels.map((w) => (
-        <text
-          key={w.text}
-          x={w.x}
-          y={w.y}
-          fontSize="11"
-          fill="var(--muted-text)"
-          opacity="0.65"
-          fontStyle="italic"
-        >
-          {w.text}
-        </text>
-      ))}
+        {/* neighboring countries (Mexico, Cuba, Bahamas) */}
+        {geo.neighbors.map((d, i) => (
+          <path
+            key={'nb-' + i}
+            d={d}
+            fill="var(--section-alt-bg)"
+            fillOpacity={0.85}
+            stroke="var(--muted-text)"
+            strokeOpacity={0.35}
+            strokeWidth={0.6}
+            strokeLinejoin="round"
+          />
+        ))}
+
+        {/* Canada: soft parchment, slightly cooler than the US */}
+        <path d={geo.canada} fill="var(--section-alt-bg)" stroke="none" />
+        <path d={geo.canada} fill="rgba(128, 146, 128, 0.10)" stroke="none" />
+
+        {/* United States: warm accent wash */}
+        <path d={geo.usa} fill="var(--background)" stroke="none" />
+        <path d={geo.usa} fill={'url(#' + gradId + ')'} stroke="none" />
+
+        {/* visited states & provinces: subtle deeper tint */}
+        {geo.states.map((st, i) =>
+          st.visited ? (
+            <path key={'v-' + i} d={st.d} fill="rgba(var(--accent-rgb), 0.17)" stroke="none" />
+          ) : null
+        )}
+
+        {/* state & province borders */}
+        {geo.states.map((st, i) => (
+          <path
+            key={'s-' + i}
+            d={st.d}
+            fill="none"
+            stroke="var(--muted-text)"
+            strokeOpacity={0.42}
+            strokeWidth={0.55}
+            strokeLinejoin="round"
+          />
+        ))}
+
+        {/* Great Lakes & other large lakes */}
+        {geo.lakes.map((d, i) => (
+          <path
+            key={'l-' + i}
+            d={d}
+            fill="rgba(96, 146, 166, 0.24)"
+            stroke="rgba(96, 146, 166, 0.55)"
+            strokeWidth={0.5}
+            strokeLinejoin="round"
+          />
+        ))}
+
+        {/* coastlines & country borders */}
+        <path d={geo.canada} fill="none" stroke="var(--muted-text)" strokeOpacity={0.75} strokeWidth={0.9} strokeLinejoin="round" />
+        <path d={geo.usa} fill="none" stroke="var(--accent)" strokeOpacity={0.8} strokeWidth={1} strokeLinejoin="round" />
+      </g>
+
+      {/* country & water labels */}
+      {map.mapLabels.map((w) =>
+        w.kind === 'country' ? (
+          <text
+            key={w.text}
+            x={w.x}
+            y={w.y}
+            textAnchor="middle"
+            fontSize="11"
+            letterSpacing="2.6"
+            fontWeight="600"
+            fill="var(--muted-text)"
+            opacity="0.62"
+            style={{ paintOrder: 'stroke', stroke: 'var(--background)', strokeWidth: 3, strokeLinejoin: 'round' }}
+          >
+            {w.text}
+          </text>
+        ) : (
+          <text
+            key={w.text}
+            x={w.x}
+            y={w.y}
+            textAnchor="middle"
+            fontSize="10.5"
+            fontStyle="italic"
+            fill="var(--muted-text)"
+            opacity="0.78"
+          >
+            {w.text}
+          </text>
+        )
+      )}
 
       {segments.map((d, i) => (
         <path
@@ -184,6 +262,7 @@ function InteractiveRouteMap({
               fontSize="10.5"
               fontWeight={active ? '700' : '600'}
               fill={active ? 'var(--accent)' : 'var(--heading-color)'}
+              style={{ paintOrder: 'stroke', stroke: 'var(--background)', strokeWidth: 3.2, strokeLinejoin: 'round' }}
             >
               {s.shortLabel}
             </text>

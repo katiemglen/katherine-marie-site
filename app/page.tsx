@@ -108,6 +108,7 @@ export default function Home() {
               coverImage: thailandTrip.coverImage ? wpImage(thailandTrip.coverImage, IMG_SIZES.hero) : '',
               postCount: thPosts.length,
               meta: thPosts.length === 0 ? 'Coming Soon' : `${thPosts.length} ${thPosts.length === 1 ? 'Post' : 'Posts'}`,
+              framed: true,
             },
           ]}
         />

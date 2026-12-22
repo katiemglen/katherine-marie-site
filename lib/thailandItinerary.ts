@@ -230,11 +230,11 @@ export const CHAPTERS: Chapter[] = [
 ];
 
 export const STOPS: { id: StopId; label: string; sub: string; x: number; y: number; chapters: ChapterId[]; labelSide: 'left' | 'right'; pin: number; labelDx?: number; labelDy?: number }[] = [
-  { id: 'chiang-mai', label: 'Chiang Mai', sub: 'Dec 28 – Jan 3', x: 118, y: 92, chapters: ['chiang-mai'], labelSide: 'right', pin: 2 },
-  { id: 'ayutthaya', label: 'Ayutthaya', sub: 'Jan 4 – 7', x: 176, y: 226, chapters: ['ayutthaya'], labelSide: 'right', pin: 3, labelDx: 22, labelDy: -12 },
-  { id: 'bangkok', label: 'Bangkok', sub: 'Dec 26–27 · Jan 7–8 · 16–18', x: 170, y: 258, chapters: ['bangkok-arrival', 'bangkok-return'], labelSide: 'right', pin: 1, labelDx: 14, labelDy: 8 },
-  { id: 'kanchanaburi', label: 'Kanchanaburi', sub: 'Wild West tour · Jan 8 – 16', x: 128, y: 246, chapters: ['moto'], labelSide: 'left', pin: 4 },
-  { id: 'phuket', label: 'Phuket', sub: 'Jan 18 – 25', x: 92, y: 500, chapters: ['phuket'], labelSide: 'right', pin: 5 },
+  { id: 'chiang-mai', label: 'Chiang Mai', sub: 'Dec 28 – Jan 3', x: 74, y: 103.3, chapters: ['chiang-mai'], labelSide: 'right', pin: 2 },
+  { id: 'ayutthaya', label: 'Ayutthaya', sub: 'Jan 4 – 7', x: 121.9, y: 243.2, chapters: ['ayutthaya'], labelSide: 'right', pin: 3, labelDx: 14, labelDy: -10 },
+  { id: 'bangkok', label: 'Bangkok', sub: 'Dec 26–27 · Jan 7–8 · 16–18', x: 119.8, y: 261.8, chapters: ['bangkok-arrival', 'bangkok-return'], labelSide: 'right', pin: 1, labelDx: 14, labelDy: 10 },
+  { id: 'kanchanaburi', label: 'Kanchanaburi', sub: 'Wild West tour · Jan 8 – 16', x: 90.6, y: 253.5, chapters: ['moto'], labelSide: 'left', pin: 4 },
+  { id: 'phuket', label: 'Phuket', sub: 'Jan 18 – 25', x: 55, y: 444, chapters: ['phuket'], labelSide: 'right', pin: 5 },
 ];
 
 // Order of travel, used to draw the route line on the map.

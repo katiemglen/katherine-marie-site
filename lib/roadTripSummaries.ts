@@ -59,8 +59,7 @@ export interface RoadTripSummaryConfig {
   map: {
     viewBox: string;
     ariaLabel: string;
-    landPaths: string[];
-    waterLabels: { text: string; x: number; y: number }[];
+    mapLabels: { text: string; x: number; y: number; kind: 'country' | 'water' }[];
     stops: RouteStop[];
     routeOrder: string[];
   };
@@ -105,19 +104,14 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
       { value: '2,103', label: 'Photos Captured', sub: 'Beaches, cities, lighthouses & road life' },
     ],
     map: {
-      viewBox: '0 0 480 420',
+      viewBox: '0 0 520 440',
       ariaLabel:
         'Interactive route map of the 2019 East Coast Road Trip across the central and eastern United States and eastern Canada. Select any stop to view its stories and jump to that chapter.',
-      landPaths: [
-        // Stylized Eastern/Central North America silhouette (MN/Plains -> TX -> Gulf -> FL -> Atlantic Coast -> Maine -> Nova Scotia -> Quebec/Ontario -> Great Lakes)
-        'M62 88 L112 76 L158 84 L188 74 L224 88 L252 96 L284 82 L322 66 L360 50 L398 54 L424 72 L438 92 L418 112 L396 116 L380 132 L364 156 L346 176 L332 198 L314 218 L296 244 L276 268 L266 292 L268 326 L278 358 L268 378 L252 374 L242 344 L234 316 L216 306 L186 308 L156 318 L130 342 L106 346 L86 322 L76 286 L68 238 L60 176 L56 124 Z',
-        // Stylized Great Lakes hint
-        'M168 122 Q186 114 206 124 Q194 136 174 132 Z',
-        'M212 132 Q232 128 248 138 Q232 148 214 144 Z',
-      ],
-      waterLabels: [
-        { text: 'Atlantic Ocean', x: 352, y: 326 },
-        { text: 'Gulf of Mexico', x: 162, y: 364 },
+      mapLabels: [
+        { text: 'CANADA', x: 300, y: 62, kind: 'country' },
+        { text: 'UNITED STATES', x: 118, y: 262, kind: 'country' },
+        { text: 'Gulf of Mexico', x: 196, y: 382, kind: 'water' },
+        { text: 'Atlantic Ocean', x: 372, y: 318, kind: 'water' },
       ],
       stops: [
         {
@@ -128,8 +122,8 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Start & Finish',
           days: 'Prep · Day 1 & Day 46',
           chapterId: 'east-ch1',
-          x: 118,
-          y: 110,
+          x: 177,
+          y: 145.7,
           labelDx: -12,
           labelDy: -12,
           labelAnchor: 'end',
@@ -146,9 +140,9 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'MO · KS · OK',
           days: 'Days 2–4',
           chapterId: 'east-ch1',
-          x: 114,
-          y: 196,
-          labelDx: -14,
+          x: 155.3,
+          y: 214.1,
+          labelDx: -13,
           labelDy: 4,
           labelAnchor: 'end',
           summary:
@@ -164,9 +158,9 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Texas Loop',
           days: 'Days 5–10',
           chapterId: 'east-ch2',
-          x: 116,
-          y: 288,
-          labelDx: -14,
+          x: 111,
+          y: 316,
+          labelDx: -13,
           labelDy: 4,
           labelAnchor: 'end',
           summary:
@@ -182,8 +176,8 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Louisiana Gulf Coast',
           days: 'Days 11–13',
           chapterId: 'east-ch3',
-          x: 186,
-          y: 294,
+          x: 188.1,
+          y: 328.4,
           labelDx: 0,
           labelDy: 22,
           labelAnchor: 'middle',
@@ -200,10 +194,10 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Gulf Coast · Keys · St. Augustine',
           days: 'Days 14–22',
           chapterId: 'east-ch4',
-          x: 262,
-          y: 356,
-          labelDx: 14,
-          labelDy: 4,
+          x: 288.5,
+          y: 378.5,
+          labelDx: 13,
+          labelDy: 5,
           labelAnchor: 'start',
           summary:
             'Nine sun-soaked days from Panama City Beach and St. Pete showers to Myakka State Park, Bonita Springs, a Key West day trip, and historic St. Augustine.',
@@ -218,9 +212,9 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Georgia · South Carolina',
           days: 'Days 23–25',
           chapterId: 'east-ch5',
-          x: 292,
-          y: 262,
-          labelDx: 14,
+          x: 278.9,
+          y: 305.1,
+          labelDx: 13,
           labelDy: 4,
           labelAnchor: 'start',
           summary:
@@ -236,9 +230,9 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'North Carolina · Virginia',
           days: 'Days 26–28',
           chapterId: 'east-ch5',
-          x: 268,
-          y: 214,
-          labelDx: -14,
+          x: 264.3,
+          y: 262.7,
+          labelDx: -13,
           labelDy: -6,
           labelAnchor: 'end',
           summary:
@@ -254,10 +248,10 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'DC · PA · NY',
           days: 'Days 29–32',
           chapterId: 'east-ch6',
-          x: 330,
-          y: 180,
-          labelDx: 14,
-          labelDy: 6,
+          x: 330.1,
+          y: 207.1,
+          labelDx: 13,
+          labelDy: 5,
           labelAnchor: 'start',
           summary:
             'Monuments along the National Mall, Philly cheesesteaks and Independence Hall, and sunny miles walking Manhattan in search of the best bagel.',
@@ -272,11 +266,11 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'MA · ME',
           days: 'Days 33–37',
           chapterId: 'east-ch6',
-          x: 374,
-          y: 132,
-          labelDx: 14,
-          labelDy: 6,
-          labelAnchor: 'start',
+          x: 383.5,
+          y: 147.7,
+          labelDx: -13,
+          labelDy: -8,
+          labelAnchor: 'end',
           summary:
             'Ferrying to Martha’s Vineyard, pastries in Boston, fresh Maine lobster, small-town coastal calm, and hot showers at Acadia National Park.',
           featuredSlugs: ['marthas-vineyard', 'boston-tea-party', 'hot-showers-in-acadia-national-park'],
@@ -290,10 +284,10 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'NS · QC · ON · IL · WI',
           days: 'Days 38–45',
           chapterId: 'east-ch7',
-          x: 416,
-          y: 86,
-          labelDx: -14,
-          labelDy: -12,
+          x: 419.3,
+          y: 139.6,
+          labelDx: -13,
+          labelDy: 15,
           labelAnchor: 'end',
           summary:
             'Reaching the eastern turning point at Peggy’s Cove, strolling Old Quebec, Montreal, Ottawa, Toronto, rainy Niagara Falls, Chicago hot dogs, and Milwaukee’s Harley Museum.',
@@ -505,16 +499,14 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
       { value: '187', label: 'Photos Captured', sub: 'Red rocks, redwoods & road life' },
     ],
     map: {
-      viewBox: '0 0 480 370',
+      viewBox: '0 0 520 420',
       ariaLabel:
         'Interactive route map of the 2016 West Coast Road Trip across the central and western United States. Select any stop to view its stories and jump to that chapter.',
-      landPaths: [
-        // Stylized Western & Central US silhouette (WA/OR/CA Pacific coast -> AZ/NM border -> Plains -> MN -> MT/ID/WA northern border)
-        'M82 54 L148 56 L224 58 L302 62 L378 68 L412 88 L416 144 L402 204 L380 264 L346 286 L296 292 L248 296 L204 294 L166 286 L128 272 L106 250 L92 214 L76 174 L68 128 L72 86 Z',
-      ],
-      waterLabels: [
-        { text: 'Pacific Ocean', x: 14, y: 226 },
-        { text: 'Rocky Mountains', x: 220, y: 122 },
+      mapLabels: [
+        { text: 'CANADA', x: 250, y: 58, kind: 'country' },
+        { text: 'UNITED STATES', x: 352, y: 200, kind: 'country' },
+        { text: 'Pacific Ocean', x: 40, y: 250, kind: 'water' },
+        { text: 'Gulf of Mexico', x: 470, y: 404, kind: 'water' },
       ],
       stops: [
         {
@@ -525,8 +517,8 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Start & Finish',
           days: 'Day 1 & Day 20',
           chapterId: 'west-ch1',
-          x: 384,
-          y: 102,
+          x: 420.7,
+          y: 160.2,
           labelDx: -12,
           labelDy: -12,
           labelAnchor: 'end',
@@ -543,11 +535,11 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Parker · Colorado Springs · Keystone · Grand Junction',
           days: 'Days 2–4',
           chapterId: 'west-ch1',
-          x: 266,
-          y: 180,
-          labelDx: 14,
-          labelDy: -6,
-          labelAnchor: 'start',
+          x: 294.9,
+          y: 252.8,
+          labelDx: 0,
+          labelDy: -14,
+          labelAnchor: 'middle',
           summary:
             'Reuniting with friends in Parker, admiring Garden of the Gods, skiing Keystone, and tackling snowy switchbacks in a stick-shift Jetta.',
           featuredSlugs: ['that-is-what-mountains-look-like', 'mountain-slopes-snatchbacks-and-manual-driving'],
@@ -561,11 +553,11 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Utah Highways · Las Vegas, NV',
           days: 'Days 5–6',
           chapterId: 'west-ch2',
-          x: 184,
-          y: 204,
-          labelDx: 14,
-          labelDy: -8,
-          labelAnchor: 'start',
+          x: 173,
+          y: 305.2,
+          labelDx: -13,
+          labelDy: 4,
+          labelAnchor: 'end',
           summary:
             'Wide-open Utah desert vistas followed by a rare rainy night on the Las Vegas Strip—and a real hotel bed at Treasure Island.',
           featuredSlugs: ['do-people-actually-live-in-utah', 'it-does-rain-in-las-vegas'],
@@ -579,10 +571,10 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Northern Arizona',
           days: 'Days 7–8',
           chapterId: 'west-ch2',
-          x: 204,
-          y: 238,
-          labelDx: 14,
-          labelDy: -2,
+          x: 209.4,
+          y: 309.2,
+          labelDx: 13,
+          labelDy: -9,
           labelAnchor: 'start',
           summary:
             'A freshly snow-blanketed Flagstaff morning and a blizzard-shrouded trek to the Grand Canyon rim that turned into one of the trip’s best stories.',
@@ -597,10 +589,10 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Red Rocks · Jerome · Sabino Canyon',
           days: 'Days 9–12',
           chapterId: 'west-ch3',
-          x: 210,
-          y: 274,
-          labelDx: 14,
-          labelDy: 6,
+          x: 222.4,
+          y: 338,
+          labelDx: 13,
+          labelDy: 12,
           labelAnchor: 'start',
           summary:
             'Christmas hiking among Sedona’s glowing red rocks, joining the car-camper club, winding through a hillside ghost town, and creek-hopping in Sabino Canyon.',
@@ -615,10 +607,10 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Southern & Coastal California',
           days: 'Days 13–15',
           chapterId: 'west-ch4',
-          x: 124,
-          y: 266,
-          labelDx: -14,
-          labelDy: 10,
+          x: 143.2,
+          y: 355.9,
+          labelDx: -13,
+          labelDy: 11,
           labelAnchor: 'end',
           summary:
             'Surviving Southern California rush hour, sharing road-trip hygiene secrets, tackling the San Diego Zoo, and ringing in New Year’s along Highway 101.',
@@ -633,9 +625,9 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'Bay Area · Fort Bragg · Northern CA',
           days: 'Days 16–17',
           chapterId: 'west-ch5',
-          x: 86,
-          y: 176,
-          labelDx: 14,
+          x: 88.7,
+          y: 270.3,
+          labelDx: 13,
           labelDy: 4,
           labelAnchor: 'start',
           summary:
@@ -651,9 +643,9 @@ export const ROAD_TRIP_SUMMARIES: Record<RoadTripSlug, RoadTripSummaryConfig> = 
           region: 'OR · WA · ID · MT · ND · MN',
           days: 'Days 17–20',
           chapterId: 'west-ch5',
-          x: 112,
-          y: 92,
-          labelDx: 14,
+          x: 104.6,
+          y: 151.8,
+          labelDx: 13,
           labelDy: -4,
           labelAnchor: 'start',
           summary:
