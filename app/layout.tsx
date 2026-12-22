@@ -16,16 +16,20 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://katherine-marie.com"),
-  title: "Katherine Marie — Adventure Memories",
-  description: "Travel stories from road trips across America",
+  title: "Chad and Katie Adventures",
+  description: "Travel stories from road trips across America and adventures abroad",
   openGraph: {
-    title: "Katherine Marie Creative",
-    description: "Travel stories from road trips across America",
+    title: "Chad and Katie Adventures",
+    siteName: "Chad and Katie Adventures",
+    url: "https://katherine-marie.com",
+    description: "Travel stories from road trips across America and adventures abroad",
     type: "website",
     images: ["/images/peggys-cove/20190509_125233.jpg"],
   },
   twitter: {
     card: "summary_large_image",
+    title: "Chad and Katie Adventures",
+    description: "Travel stories from road trips across America and adventures abroad",
   },
 };
 
