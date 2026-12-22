@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import ThailandHistory from '@/components/ThailandHistory';
 import {
   CHAPTERS,
   CHAPTER_FILTERS,
@@ -852,6 +853,10 @@ export default function ThailandItinerary() {
 
       <div className="max-w-5xl mx-auto px-5 md:px-6 pt-16">
         <MotorcycleSpotlight />
+      </div>
+
+      <div className="max-w-5xl mx-auto px-5 md:px-6 pt-16">
+        <ThailandHistory />
       </div>
 
       <div className="max-w-5xl mx-auto px-5 md:px-6 pt-16">
