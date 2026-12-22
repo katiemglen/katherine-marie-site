@@ -60,7 +60,7 @@ export const TRIPS = [
     title: "Thailand 2027",
     category: "Thailand 2027",
     description: "The next adventure — stories and photos from Thailand, coming soon.",
-    coverImage: "https://pub-5b1b8645ad1d4a73b3f1ce9c53f6aa22.r2.dev/thailand-2027/cover-longtail-boat.jpg",
+    coverImage: "https://pub-5b1b8645ad1d4a73b3f1ce9c53f6aa22.r2.dev/thailand-2027/cover-panoramic-cliffs.jpg",
   },
 ];
 
