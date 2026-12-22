@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { r2Image } from '@/lib/r2';
 import { useTheme } from './ThemeProvider';
 import SiteWordmark from './SiteWordmark';
 import SearchOverlay, { useSearchShortcut } from './SearchOverlay';
@@ -170,16 +169,26 @@ export default function Navigation() {
             </button>
           </div>
 
-          {/* Mobile hamburger right */}
-          <button
-            onClick={() => setMobileOpen(true)}
-            className="md:hidden ml-auto flex flex-col justify-center items-center w-11 h-11 gap-[5px] cursor-pointer"
+          {/* Mobile theme toggle + hamburger right */}
+          <div className="md:hidden ml-auto flex items-center">
+            <button
+              onClick={toggleTheme}
+              className="flex items-center justify-center w-10 h-10 cursor-pointer"
+              style={{ color: 'var(--foreground)' }}
+              aria-label="Switch theme"
+            >
+              <ThemeIcon theme={theme} />
+            </button>
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="flex flex-col justify-center items-center w-11 h-11 gap-[5px] cursor-pointer"
             aria-label="Open menu"
           >
             <span className="block w-5 h-[1.5px]" style={{ background: 'var(--foreground)' }} />
             <span className="block w-5 h-[1.5px]" style={{ background: 'var(--foreground)' }} />
             <span className="block w-5 h-[1.5px]" style={{ background: 'var(--foreground)' }} />
-          </button>
+            </button>
+          </div>
         </motion.header>
 
         <MobileOverlay open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} theme={theme} toggleTheme={toggleTheme} onSearchOpen={() => { setMobileOpen(false); setSearchOpen(true); }} />
@@ -200,19 +209,29 @@ export default function Navigation() {
       >
         {/* Logo area */}
         <div className="flex items-center justify-center py-6 md:py-8 relative">
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMobileOpen(true)}
-            className="md:hidden absolute right-4 top-1/2 -translate-y-1/2 flex flex-col justify-center items-center w-11 h-11 gap-[5px] cursor-pointer"
+          {/* Mobile theme toggle + hamburger */}
+          <div className="md:hidden absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
+            <button
+              onClick={toggleTheme}
+              className="flex items-center justify-center w-10 h-10 cursor-pointer"
+              style={{ color: hamburgerColor }}
+              aria-label="Switch theme"
+            >
+              <ThemeIcon theme={theme} />
+            </button>
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="flex flex-col justify-center items-center w-11 h-11 gap-[5px] cursor-pointer"
             aria-label="Open menu"
           >
             <span className="block w-5 h-[1.5px]" style={{ background: hamburgerColor }} />
             <span className="block w-5 h-[1.5px]" style={{ background: hamburgerColor }} />
             <span className="block w-5 h-[1.5px]" style={{ background: hamburgerColor }} />
-          </button>
+            </button>
+          </div>
 
           <Link href="/">
-            <span className="inline-flex md:hidden">
+            <span className="inline-flex md:hidden scale-[0.8]">
               <SiteWordmark size="md" color={(isTransparent || theme === 'dark') ? '#ffffff' : undefined} />
             </span>
             <span className="hidden md:inline-flex">
@@ -297,7 +316,7 @@ function MobileOverlay({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[80] overflow-y-auto"
           style={{
             background: 'color-mix(in srgb, var(--background) 95%, transparent)',
             backgroundImage: 'radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 3%, transparent), transparent 70%)',
@@ -305,27 +324,21 @@ function MobileOverlay({
             WebkitBackdropFilter: 'blur(24px)',
           }}
         >
+          <div className="min-h-full flex flex-col items-center justify-center py-10 px-6">
           {/* Close */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 w-11 h-11 flex items-center justify-center text-2xl cursor-pointer"
+            className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center text-2xl cursor-pointer z-10"
             style={{ color: 'var(--foreground)' }}
             aria-label="Close menu"
           >
             ✕
           </button>
 
-          {/* Logo */}
-          <img
-            src={r2Image("/images/logo-roadtrip.png")}
-            alt="Katherine Marie"
-            className="mb-10"
-            style={{
-              height: 120,
-              width: 'auto',
-              filter: theme === 'dark' ? 'brightness(0) invert(1)' : 'none',
-            }}
-          />
+          {/* Wordmark */}
+          <div className="mb-5 mt-2">
+            <SiteWordmark size="md" color={theme === 'dark' ? '#ffffff' : undefined} />
+          </div>
 
           {/* Links */}
           <nav className="flex flex-col items-center">
@@ -338,12 +351,12 @@ function MobileOverlay({
                 className="flex flex-col items-center"
               >
                 {i > 0 && (
-                  <span className="text-[0.5em] my-1" style={{ color: 'var(--accent)', opacity: 0.4 }}>✦</span>
+                  <span className="text-[0.5em] my-0.5" style={{ color: 'var(--accent)', opacity: 0.4 }}>✦</span>
                 )}
                 <Link
                   href={link.href}
                   onClick={onClose}
-                  className="text-2xl uppercase tracking-[0.2em] py-4 transition-colors"
+                  className="text-xl uppercase tracking-[0.2em] py-2.5 transition-colors"
                   style={{ color: pathname === link.href ? 'var(--accent)' : 'var(--foreground)' }}
                 >
                   {link.label}
@@ -353,7 +366,7 @@ function MobileOverlay({
           </nav>
 
           {/* Search + Theme toggle */}
-          <div className="mt-12 flex flex-col items-center gap-6">
+          <div className="mt-6 flex flex-row items-center justify-center gap-6">
             <button
               onClick={onSearchOpen}
               className="flex items-center gap-3 text-sm uppercase tracking-[0.15em] cursor-pointer"
@@ -370,6 +383,7 @@ function MobileOverlay({
               <ThemeIcon theme={theme} />
               <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
             </button>
+          </div>
           </div>
         </motion.div>
       )}
