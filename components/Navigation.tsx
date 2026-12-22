@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { r2Image } from '@/lib/r2';
 import { useTheme } from './ThemeProvider';
+import SiteWordmark from './SiteWordmark';
 import SearchOverlay, { useSearchShortcut } from './SearchOverlay';
 
 const NAV_LINKS = [
@@ -118,19 +119,15 @@ export default function Navigation() {
         >
           {/* Wordmark left */}
           <Link href="/" className="shrink-0">
-            <motion.img
+            <motion.span
               key="rect"
-              src={r2Image("/images/logo-rectangle.png")}
-              alt="Katherine Marie"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
-              style={{
-                width: 156,
-                height: 'auto',
-                filter: theme === 'dark' ? 'brightness(0) invert(1)' : 'none',
-              }}
-            />
+              className="inline-flex"
+            >
+              <SiteWordmark size="sm" color={theme === 'dark' ? '#ffffff' : undefined} />
+            </motion.span>
           </Link>
 
           {/* Desktop links centered */}
@@ -215,14 +212,12 @@ export default function Navigation() {
           </button>
 
           <Link href="/">
-            <img
-              src={r2Image("/images/logo-rectangle.png")}
-              alt="Katherine Marie"
-              className="h-[48px] md:h-[60px] w-auto"
-              style={{
-                filter: (isTransparent || theme === 'dark') ? 'brightness(0) invert(1)' : 'none',
-              }}
-            />
+            <span className="inline-flex md:hidden">
+              <SiteWordmark size="md" color={(isTransparent || theme === 'dark') ? '#ffffff' : undefined} />
+            </span>
+            <span className="hidden md:inline-flex">
+              <SiteWordmark size="lg" color={(isTransparent || theme === 'dark') ? '#ffffff' : undefined} />
+            </span>
           </Link>
         </div>
 

@@ -9,6 +9,7 @@ import CursorSparkle from "@/components/CursorSparkle";
 import WelcomePopup from "@/components/WelcomePopup";
 import JourneyPopup from "@/components/JourneyPopup";
 import FollowBar from "@/components/FollowBar";
+import SiteWordmark from "@/components/SiteWordmark";
 import { r2Image } from "@/lib/r2";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
@@ -77,12 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             
             <div className="flex flex-col items-center">
               <Link href="/">
-                <img
-                  src={r2Image("/images/logo-rectangle.png")}
-                  alt="Katherine Marie — Adventure Memories"
-                  className="w-[216px] h-auto"
-                  style={{ filter: 'var(--footer-logo-filter, none)' }}
-                />
+                <SiteWordmark size="lg" color="var(--heading-color)" />
               </Link>
 
               <nav className="mt-6 flex flex-wrap justify-center gap-y-2 px-4 items-center text-[11px] tracking-[0.15em] uppercase">
@@ -99,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </nav>
 
               <p className="mt-4 text-[11px]" style={{ color: 'var(--muted-text)', opacity: 0.6 }}>
-                © 2026 Katherine Marie — Adventure Memories
+                © 2026 Chad and Katie Adventures
               </p>
             </div>
           </footer>
