@@ -12,7 +12,7 @@ const MOOD_CATEGORIES = [
   { emoji: '🍽️', label: 'Foodie Stop' },
   { emoji: '🏙️', label: 'City Explorer' },
   { emoji: '🏕️', label: 'Car Life' },
-  { emoji: '😤', label: 'Chad Being Chad' },
+  { emoji: '😂', label: 'Road Trip Banter' },
   { emoji: '🛤️', label: 'On the Road' },
 ];
 

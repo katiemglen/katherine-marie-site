@@ -78,7 +78,7 @@ export function getPostMood(post: Pick<Post, 'title' | 'content'>): { emoji: str
   const text = (post.title + ' ' + post.content).toLowerCase();
 
   const chadGrumpy = /chad/.test(text) && /stubborn|grumpy|salty|worst/.test(text);
-  if (chadGrumpy) return { emoji: '😤', label: 'Chad Being Chad' };
+  if (chadGrumpy) return { emoji: '😂', label: 'Road Trip Banter' };
   if (/beach|ocean|sea\b|surf|keys/.test(text)) return { emoji: '🌊', label: 'Beach Vibes' };
   if (/mountain|hike|trail|ridge/.test(text)) return { emoji: '⛰️', label: 'Mountain Air' };
   if (/rain|storm|pour|cloud/.test(text)) return { emoji: '🌧️', label: 'Rainy Adventure' };
