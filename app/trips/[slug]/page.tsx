@@ -5,10 +5,15 @@ import { StaggerGrid } from "@/components/AnimatedLanding";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ThailandItinerary from "@/components/ThailandItinerary";
+import RoadTripSummary from "@/components/RoadTripSummary";
+
+const THAILAND_COVER_URL =
+  "https://pub-5b1b8645ad1d4a73b3f1ce9c53f6aa22.r2.dev/thailand-2027/cover-longtail-boat.jpg";
 
 const TRIP_HEROES: Record<string, string> = {
   'west-coast-2016': r2Image('/images/hiking-in-a-spiritual-place/20161225_161554.jpg'),
-  'east-coast-2019': r2Image('/images/a-drive-through-a-giants-land/20170102_1154131.jpg'),
+  'east-coast-2019': r2Image('/images/marthas-vineyard/20190503_160521.jpg'),
+  'thailand-2027': THAILAND_COVER_URL,
 };
 
 const TRIP_STATS_SLUGS: Record<string, string> = {
@@ -34,6 +39,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   const posts = getPostsByCategory(trip.category);
   const heroImage = TRIP_HEROES[slug];
   const statsSlug = TRIP_STATS_SLUGS[slug];
+  const isInteractiveRoadTrip = slug === 'east-coast-2019' || slug === 'west-coast-2016';
 
   return (
     <div>
@@ -43,7 +49,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             <img
               src={heroImage}
               alt={trip.title}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
           ) : (
             <div
@@ -74,9 +80,9 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto">
               {trip.description}
             </p>
-            <div className="mt-6 flex items-center justify-center gap-6">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
               <p className="text-sm tracking-[0.2em] uppercase" style={{ color: '#c4882a' }}>
-                {posts.length === 0 && !heroImage ? 'Coming Soon' : `${posts.length} ${posts.length === 1 ? 'Post' : 'Posts'}`}
+                {posts.length === 0 ? 'Coming Soon' : `${posts.length} ${posts.length === 1 ? 'Post' : 'Posts'}`}
               </p>
               {statsSlug && (
                 <>
@@ -96,38 +102,52 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
 
       {slug === 'thailand-2027' && <ThailandItinerary />}
 
-      {/* Post Grid */}
-      <div className="max-w-5xl mx-auto px-6 py-16">
-        {posts.length === 0 ? (
-          <div className="text-center max-w-xl mx-auto py-8">
-            <p className="text-sm tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--accent)' }}>
-              {slug === 'thailand-2027' ? 'Stories Coming Soon' : 'Coming Soon'}
-            </p>
-            <h2
-              className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl mb-4"
-              style={{ color: 'var(--heading-color)' }}
-            >
-              The adventure is just beginning.
-            </h2>
-            <p className="text-base md:text-lg" style={{ color: 'var(--muted-text)' }}>
-              Stories and photos from {trip.title} will appear here as they are posted.
-            </p>
-          </div>
-        ) : (
-          <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <PostCard
-                key={post.slug}
-                title={post.title}
-                slug={post.slug}
-                date={post.date}
-                excerpt={post.excerpt}
-                image={post.images[0]}
-              />
-            ))}
-          </StaggerGrid>
-        )}
-      </div>
+      {isInteractiveRoadTrip ? (
+        <RoadTripSummary
+          tripSlug={slug}
+          posts={posts.map((p) => ({
+            slug: p.slug,
+            title: p.title,
+            date: p.date,
+            excerpt: p.excerpt,
+            image: p.images[0],
+            imageCount: p.images.length,
+          }))}
+        />
+      ) : (
+        /* Post Grid */
+        <div className="max-w-5xl mx-auto px-6 py-16">
+          {posts.length === 0 ? (
+            <div className="text-center max-w-xl mx-auto py-8">
+              <p className="text-sm tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--accent)' }}>
+                {slug === 'thailand-2027' ? 'Stories Coming Soon' : 'Coming Soon'}
+              </p>
+              <h2
+                className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl mb-4"
+                style={{ color: 'var(--heading-color)' }}
+              >
+                The adventure is just beginning.
+              </h2>
+              <p className="text-base md:text-lg" style={{ color: 'var(--muted-text)' }}>
+                Stories and photos from {trip.title} will appear here as they are posted.
+              </p>
+            </div>
+          ) : (
+            <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {posts.map((post) => (
+                <PostCard
+                  key={post.slug}
+                  title={post.title}
+                  slug={post.slug}
+                  date={post.date}
+                  excerpt={post.excerpt}
+                  image={post.images[0]}
+                />
+              ))}
+            </StaggerGrid>
+          )}
+        </div>
+      )}
     </div>
   );
 }
