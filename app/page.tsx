@@ -32,18 +32,18 @@ export default function Home() {
   const thPosts = posts.filter((p) => p.categories.includes(thailandTrip.category));
   const tripPanels = [
     {
-      slug: 'west-coast-2016',
-      title: '2016 West Coast Road Trip',
-      coverImage: wpImage(TRIPS[0].coverImage, IMG_SIZES.hero),
-      postCount: wcPosts.length,
-      days: 28,
-    },
-    {
       slug: 'east-coast-2019',
       title: '2019 East Coast Road Trip',
       coverImage: wpImage(TRIPS[1].coverImage, IMG_SIZES.hero),
       postCount: ecPosts.length,
       days: 30,
+    },
+    {
+      slug: 'west-coast-2016',
+      title: '2016 West Coast Road Trip',
+      coverImage: wpImage(TRIPS[0].coverImage, IMG_SIZES.hero),
+      postCount: wcPosts.length,
+      days: 28,
     },
   ];
 
@@ -98,9 +98,6 @@ export default function Home() {
       <FloatingEmoji emoji={['🗺️', '🚗', '✨']}>
         <HomeHero slides={heroSlides} />
       </FloatingEmoji>
-      <FloatingEmoji emoji={['🌎', '📍', '🛣️']}>
-        <TripSplitScreen trips={tripPanels} />
-      </FloatingEmoji>
       <FloatingEmoji emoji={['🐘', '🛕', '🌺']}>
         <TripSplitScreen
           columns={1}
@@ -114,6 +111,9 @@ export default function Home() {
             },
           ]}
         />
+      </FloatingEmoji>
+      <FloatingEmoji emoji={['🌎', '📍', '🛣️']}>
+        <TripSplitScreen trips={tripPanels} />
       </FloatingEmoji>
       {easterPost && (
         <FloatingEmoji emoji={['📖', '☀️', '🏖️']}>
