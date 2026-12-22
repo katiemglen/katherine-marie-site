@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import ThailandHistory from '@/components/ThailandHistory';
 import { ThailandFlights, ThailandStays } from '@/components/ThailandFlightsStays';
+import ThailandFollowTeaser from '@/components/ThailandFollowTeaser';
 import {
   NEIGHBOR_MYANMAR_PATH,
   NEIGHBOR_LAOS_PATH,
@@ -789,6 +790,8 @@ export default function ThailandItinerary() {
       <ThailandFlights />
 
       <ThailandStays />
+
+      <ThailandFollowTeaser />
 
       {/* Filters + chapters */}
       <section id="itinerary" className="max-w-4xl mx-auto px-5 md:px-6 pt-16 scroll-mt-24">
