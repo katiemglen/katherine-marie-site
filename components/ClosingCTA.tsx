@@ -39,7 +39,7 @@ export default function ClosingCTA({ image }: { image: string }) {
           <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl text-white mb-8 leading-tight">
             Every mile has a story.
           </h2>
-          <div className="flex gap-6 justify-center">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 justify-center">
             <Link
               href="/trips/west-coast-2016"
               className="text-sm md:text-base uppercase tracking-[0.15em] font-medium transition-all duration-300 hover:opacity-80"
@@ -53,6 +53,13 @@ export default function ClosingCTA({ image }: { image: string }) {
               style={{ color: '#c4882a' }}
             >
               East Coast →
+            </Link>
+            <Link
+              href="/trips/thailand-2027"
+              className="text-sm md:text-base uppercase tracking-[0.15em] font-medium transition-all duration-300 hover:opacity-80"
+              style={{ color: '#c4882a' }}
+            >
+              Thailand →
             </Link>
           </div>
         </div>

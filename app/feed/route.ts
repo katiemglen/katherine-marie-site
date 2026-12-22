@@ -19,8 +19,8 @@ export async function GET() {
     .map(
       (p) => `    <item>
       <title>${escapeXml(p.title)}</title>
-      <link>https://katherinemariecreative.com/posts/${p.slug}</link>
-      <guid isPermaLink="true">https://katherinemariecreative.com/posts/${p.slug}</guid>
+      <link>https://katherine-marie.com/posts/${p.slug}</link>
+      <guid isPermaLink="true">https://katherine-marie.com/posts/${p.slug}</guid>
       <pubDate>${new Date(p.date).toUTCString()}</pubDate>
       <description>${escapeXml(p.excerpt || p.title)}</description>
     </item>`
@@ -31,10 +31,10 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Katherine Marie — Adventure Memories</title>
-    <link>https://katherinemariecreative.com</link>
+    <link>https://katherine-marie.com</link>
     <description>Travel stories from road trips across America</description>
     <language>en-us</language>
-    <atom:link href="https://katherinemariecreative.com/feed/" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://katherine-marie.com/feed/" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>
 </rss>`;

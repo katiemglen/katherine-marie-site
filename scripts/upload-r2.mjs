@@ -1,17 +1,43 @@
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
-import { readFileSync, readdirSync, statSync } from "fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "fs";
 import { join, relative, extname } from "path";
+
+// Credentials come from environment variables only (never hardcode them).
+// If they are not already set, optionally load the private env file on this machine.
+const ENV_FILE = "/home/box/.config/katherine-marie-r2.env";
+const REQUIRED = ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_ENDPOINT", "R2_BUCKET"];
+
+if (REQUIRED.some((name) => !process.env[name]) && existsSync(ENV_FILE)) {
+  for (const line of readFileSync(ENV_FILE, "utf8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq).trim().replace(/^export\s+/, "");
+    let value = trimmed.slice(eq + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    if (process.env[key] === undefined) process.env[key] = value;
+  }
+}
+
+const missing = REQUIRED.filter((name) => !process.env[name]);
+if (missing.length) {
+  console.error(`Missing R2 environment variables: ${missing.join(", ")}`);
+  process.exit(1);
+}
 
 const client = new S3Client({
   region: "auto",
-  endpoint: "https://8778d571e3c5483cf5a0fed27a70cb48.r2.cloudflarestorage.com",
+  endpoint: process.env.R2_ENDPOINT,
   credentials: {
-    accessKeyId: "7b2b09d5a33e15f2759ea4d00d278ce9",
-    secretAccessKey: "f26e9b1e739a8a0549237d44914272099b74c6153d4c584513ff5aba4935c9ea",
+    accessKeyId: process.env.R2_ACCESS_KEY_ID,
+    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
   },
 });
 
-const BUCKET = "katherine-marie";
+const BUCKET = process.env.R2_BUCKET;
 const CONCURRENCY = 15;
 const BASE = join(process.cwd(), "public/images");
 

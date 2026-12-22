@@ -1,4 +1,46 @@
+"use client";
+
+import { useState } from "react";
+import EmailSignup from "./EmailSignup";
+
+const SITE_URL = "https://katherine-marie.com";
+
+async function copySiteLink(): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(SITE_URL);
+    return true;
+  } catch {
+    // Fallback for older phones/browsers without the clipboard API
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = SITE_URL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export default function SubscribeSection() {
+  const [copied, setCopied] = useState(false);
+  const [showTips, setShowTips] = useState(false);
+
+  async function handleCopy() {
+    if (await copySiteLink()) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 4000);
+    } else {
+      setShowTips(true);
+    }
+  }
+
   return (
     <section className="px-4 py-16 md:py-24">
       <div className="max-w-3xl mx-auto bg-white border border-[#E07A5F]/10 rounded-3xl p-10 md:p-14 shadow-xl text-center">
@@ -11,33 +53,55 @@ export default function SubscribeSection() {
           Follow Every Mile Has a Story
         </h2>
 
-        <p className="text-[#3D405B]/60 max-w-xl mx-auto mb-8 leading-relaxed">
-          No email required. Just pure road-trip stories delivered the old-school way — straight to your favorite feed reader.
+        <p className="text-[#3D405B]/60 max-w-xl mx-auto mb-6 leading-relaxed">
+          Get an email whenever a new story from Thailand &amp; our road trips is posted. Or save this site to your phone&apos;s home screen so you never miss a post.
+        </p>
+
+        {/* Email alerts */}
+        <div className="mx-auto mb-5 max-w-md text-left">
+          <EmailSignup variant="light" />
+        </div>
+
+        <p className="mb-6 text-sm font-semibold tracking-wide text-[#3D405B]/80 select-all break-all">
+          katherine-marie.com
         </p>
 
         {/* Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-          <a
-            href="/feed/"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#E07A5F] to-[#81B29A] text-white font-semibold hover:shadow-lg transition-shadow"
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-3">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border-2 border-[#3D405B]/20 text-[#3D405B] font-semibold hover:border-[#E07A5F]/40 transition-colors cursor-pointer"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
-            </svg>
-            Subscribe via RSS
-          </a>
-          <a
-            href="https://www.instagram.com/katiemarieglen/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border-2 border-[#3D405B]/20 text-[#3D405B] font-semibold hover:border-[#E07A5F]/40 transition-colors"
+            {copied ? "✓ Copied!" : "🔗 Copy Site Link"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowTips((v) => !v)}
+            aria-expanded={showTips}
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border-2 border-[#3D405B]/20 text-[#3D405B] font-semibold hover:border-[#E07A5F]/40 transition-colors cursor-pointer"
           >
-            📸 Follow on Instagram
-          </a>
+            📱 Save to Phone {showTips ? "▴" : "▾"}
+          </button>
         </div>
 
+        <p className="min-h-[1.25rem] mb-3 text-sm text-[#81B29A] font-medium" aria-live="polite">
+          {copied ? "Copied! Share or bookmark it" : ""}
+        </p>
+
+        {showTips && (
+          <div className="mb-6 mx-auto max-w-md text-left text-sm text-[#3D405B]/75 leading-relaxed rounded-2xl bg-[#81B29A]/10 p-4">
+            <p className="mb-2">
+              <span className="font-semibold text-[#3D405B]">iPhone:</span> tap the Share button (the square with an arrow) at the bottom of Safari, then tap <span className="font-semibold">Add to Home Screen</span>.
+            </p>
+            <p>
+              <span className="font-semibold text-[#3D405B]">Android:</span> tap the three-dot menu (⋮) in Chrome, then tap <span className="font-semibold">Add to Home screen</span>.
+            </p>
+          </div>
+        )}
+
         <p className="text-[#3D405B]/30 text-xs">
-          Zero data collected • Works with Feedly, Inoreader, Apple News, etc.
+          Free to follow • No sign-up needed
         </p>
       </div>
     </section>

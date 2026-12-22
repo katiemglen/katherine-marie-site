@@ -55,6 +55,13 @@ export const TRIPS = [
     description: "Exploring the eastern seaboard — history, beaches, cities, and everything in between.",
     coverImage: "/images/civil-war/20190428_130157.jpg",
   },
+  {
+    slug: "thailand-2027",
+    title: "Thailand 2027",
+    category: "Thailand 2027",
+    description: "The next adventure — stories and photos from Thailand, coming soon.",
+    coverImage: "",
+  },
 ];
 
 export function getTripBySlug(slug: string) {

@@ -28,6 +28,8 @@ export default function Home() {
   // Trip panels
   const wcPosts = posts.filter((p) => p.categories.includes('2016 West Coast Road Trip'));
   const ecPosts = posts.filter((p) => p.categories.includes('2019 East Coast Road Trip'));
+  const thailandTrip = TRIPS.find((t) => t.slug === 'thailand-2027')!;
+  const thPosts = posts.filter((p) => p.categories.includes(thailandTrip.category));
   const tripPanels = [
     {
       slug: 'west-coast-2016',
@@ -98,6 +100,20 @@ export default function Home() {
       </FloatingEmoji>
       <FloatingEmoji emoji={['🌎', '📍', '🛣️']}>
         <TripSplitScreen trips={tripPanels} />
+      </FloatingEmoji>
+      <FloatingEmoji emoji={['🐘', '🛕', '🌺']}>
+        <TripSplitScreen
+          columns={1}
+          trips={[
+            {
+              slug: thailandTrip.slug,
+              title: thailandTrip.title,
+              coverImage: thailandTrip.coverImage ? wpImage(thailandTrip.coverImage, IMG_SIZES.hero) : '',
+              postCount: thPosts.length,
+              meta: thPosts.length === 0 ? 'Coming Soon' : `${thPosts.length} ${thPosts.length === 1 ? 'Post' : 'Posts'}`,
+            },
+          ]}
+        />
       </FloatingEmoji>
       {easterPost && (
         <FloatingEmoji emoji={['📖', '☀️', '🏖️']}>

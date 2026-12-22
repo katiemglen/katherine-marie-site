@@ -15,7 +15,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://katherinemariecreative.com"),
+  metadataBase: new URL("https://katherine-marie.com"),
   title: "Katherine Marie — Adventure Memories",
   description: "Travel stories from road trips across America",
   openGraph: {
@@ -34,6 +34,7 @@ const FOOTER_LINKS = [
   { href: '/welcome', label: 'Welcome' },
   { href: '/trips/west-coast-2016', label: 'West Coast' },
   { href: '/trips/east-coast-2019', label: 'East Coast' },
+  { href: '/trips/thailand-2027', label: 'Thailand' },
   { href: '/moods', label: 'Moods' },
   { href: '/stats', label: 'Stats' },
 ];
@@ -80,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
               </Link>
 
-              <nav className="mt-6 flex items-center text-[11px] tracking-[0.15em] uppercase">
+              <nav className="mt-6 flex flex-wrap justify-center gap-y-2 px-4 items-center text-[11px] tracking-[0.15em] uppercase">
                 {FOOTER_LINKS.map((link, i) => (
                   <span key={link.href} className="flex items-center">
                     {i > 0 && (

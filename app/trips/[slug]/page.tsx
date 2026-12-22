@@ -36,14 +36,24 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
 
   return (
     <div>
-      {/* Hero Section */}
-      {heroImage && (
-        <section className="relative min-h-[50vh] md:min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <img
-            src={heroImage}
-            alt={trip.title}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+      {/* Hero Section (gradient panel when a trip has no hero photo yet) */}
+      <section className="relative min-h-[50vh] md:min-h-[60vh] flex items-center justify-center overflow-hidden">
+          {heroImage ? (
+            <img
+              src={heroImage}
+              alt={trip.title}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            <div
+              className="absolute inset-0"
+              aria-hidden="true"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 30% 20%, rgba(196,136,42,0.35) 0%, transparent 55%), linear-gradient(135deg, #1f1a14 0%, #3a2c1a 55%, #1a1510 100%)',
+              }}
+            />
+          )}
           <div
             className="absolute inset-0"
             style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 100%)' }}
@@ -65,7 +75,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             </p>
             <div className="mt-6 flex items-center justify-center gap-6">
               <p className="text-sm tracking-[0.2em] uppercase" style={{ color: '#c4882a' }}>
-                {posts.length} Posts
+                {posts.length === 0 && !heroImage ? 'Coming Soon' : `${posts.length} ${posts.length === 1 ? 'Post' : 'Posts'}`}
               </p>
               {statsSlug && (
                 <>
@@ -81,23 +91,39 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               )}
             </div>
           </div>
-        </section>
-      )}
+      </section>
 
       {/* Post Grid */}
       <div className="max-w-5xl mx-auto px-6 py-16">
-        <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => (
-            <PostCard
-              key={post.slug}
-              title={post.title}
-              slug={post.slug}
-              date={post.date}
-              excerpt={post.excerpt}
-              image={post.images[0]}
-            />
-          ))}
-        </StaggerGrid>
+        {posts.length === 0 ? (
+          <div className="text-center max-w-xl mx-auto py-8">
+            <p className="text-sm tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--accent)' }}>
+              Coming Soon
+            </p>
+            <h2
+              className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl mb-4"
+              style={{ color: 'var(--heading-color)' }}
+            >
+              The adventure is just beginning.
+            </h2>
+            <p className="text-base md:text-lg" style={{ color: 'var(--muted-text)' }}>
+              Stories and photos from {trip.title} will appear here as they are posted.
+            </p>
+          </div>
+        ) : (
+          <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {posts.map((post) => (
+              <PostCard
+                key={post.slug}
+                title={post.title}
+                slug={post.slug}
+                date={post.date}
+                excerpt={post.excerpt}
+                image={post.images[0]}
+              />
+            ))}
+          </StaggerGrid>
+        )}
       </div>
     </div>
   );

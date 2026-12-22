@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: '/welcome', label: 'Welcome' },
   { href: '/trips/west-coast-2016', label: 'West Coast' },
   { href: '/trips/east-coast-2019', label: 'East Coast' },
+  { href: '/trips/thailand-2027', label: 'Thailand' },
   { href: '/moods', label: 'Moods' },
   { href: '/stats', label: 'Stats' },
 ];
