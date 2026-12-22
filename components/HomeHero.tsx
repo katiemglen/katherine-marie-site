@@ -60,10 +60,10 @@ export default function HomeHero({ slides }: HomeHeroProps) {
       {/* Content */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
         <motion.img
-          src={r2Image("/images/logo-roadtrip.png")}
-          alt="Katherine Marie"
+          src={r2Image("/images/logo-chad-katie-adventures.png")}
+          alt="Chad and Katie Adventures"
           className="w-[288px] md:w-[360px] h-auto"
-          style={{ filter: 'brightness(0) invert(1)' }}
+          style={{ filter: 'brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0,0,0,0.45)) drop-shadow(0 0 18px rgba(0,0,0,0.25))' }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
