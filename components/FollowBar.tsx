@@ -45,7 +45,7 @@ export default function FollowBar() {
     "follow-gold-btn inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-medium border transition-all cursor-pointer";
 
   return (
-    <section className="px-4 py-10">
+    <section id="follow" className="trip-anchor px-4 py-10">
       <div className="follow-gold-card relative overflow-hidden max-w-5xl mx-auto rounded-3xl border p-8 md:p-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Left */}

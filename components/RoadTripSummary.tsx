@@ -290,7 +290,7 @@ function ChapterCard({
   return (
     <article
       id={chapter.id}
-      className="scroll-mt-24 rounded-2xl border transition-all duration-300 overflow-hidden"
+      className="trip-anchor rounded-2xl border transition-all duration-300 overflow-hidden"
       style={{
         borderColor: isHighlighted ? 'var(--accent)' : 'var(--glass-border)',
         background: 'var(--glass-bg)',
@@ -532,7 +532,7 @@ export default function RoadTripSummary({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-16">
       {/* 1. Editorial Intro & Verified Final Stats */}
-      <section aria-labelledby="trip-final-stats-heading">
+      <section id="trip-overview" aria-labelledby="trip-final-stats-heading" className="trip-anchor">
         <div className="max-w-3xl">
           <p className="text-xs tracking-[0.28em] uppercase" style={{ color: 'var(--accent)' }}>
             {config.eyebrow}
@@ -583,7 +583,7 @@ export default function RoadTripSummary({
       <section
         id="interactive-route-map"
         aria-labelledby="route-map-heading"
-        className="rounded-3xl border p-5 sm:p-7 md:p-9"
+        className="trip-anchor rounded-3xl border p-5 sm:p-7 md:p-9"
         style={{
           borderColor: 'var(--glass-border)',
           background: 'var(--section-alt-bg)',
@@ -722,7 +722,7 @@ export default function RoadTripSummary({
       </section>
 
       {/* 3. Interactive Chapters & Complete Story Archive */}
-      <section ref={chaptersRef} aria-labelledby="chapters-heading">
+      <section ref={chaptersRef} id="chapters" aria-labelledby="chapters-heading" className="trip-anchor">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs tracking-[0.28em] uppercase" style={{ color: 'var(--accent)' }}>
@@ -841,7 +841,7 @@ export default function RoadTripSummary({
       <section
         id="by-the-numbers"
         aria-labelledby="spotlight-heading"
-        className="scroll-mt-24 relative overflow-hidden rounded-3xl border px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12"
+        className="trip-anchor relative overflow-hidden rounded-3xl border px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12"
         style={{
           borderColor: 'rgba(var(--accent-rgb), 0.45)',
           background:

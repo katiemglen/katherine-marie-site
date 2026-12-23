@@ -291,7 +291,7 @@ export function ThailandFlights() {
           <div
             key={g.id}
             id={`flights-${g.id}`}
-            className="scroll-mt-24 rounded-3xl border p-4 md:p-5"
+            className="trip-anchor rounded-3xl border p-4 md:p-5"
             style={{ borderColor: 'rgba(var(--accent-rgb), 0.35)', background: 'var(--section-alt-bg)' }}
           >
             <div className="flex items-baseline justify-between gap-2">

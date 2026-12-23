@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ThailandItinerary from "@/components/ThailandItinerary";
 import RoadTripSummary from "@/components/RoadTripSummary";
+import TripJumpBar, { type JumpItem } from "@/components/TripJumpBar";
 
 const THAILAND_COVER_URL =
   "https://pub-5b1b8645ad1d4a73b3f1ce9c53f6aa22.r2.dev/thailand-2027/cover-panoramic-cliffs.jpg";
@@ -40,6 +41,27 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   const heroImage = TRIP_HEROES[slug];
   const statsSlug = TRIP_STATS_SLUGS[slug];
   const isInteractiveRoadTrip = slug === 'east-coast-2019' || slug === 'west-coast-2016';
+  const isThailand = slug === 'thailand-2027';
+  const hasPosts = posts.length > 0;
+  const newestFirst = [...posts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const thailandJump: JumpItem[] = [
+    ...(hasPosts ? [{ key: 'latest', label: 'Latest Posts', target: 'posts' }] : []),
+    { key: 'map', label: 'Map', target: 'map' },
+    { key: 'flights', label: 'Flights', target: 'trip-guide', tab: 'flights' },
+    { key: 'hotels', label: 'Hotels', target: 'trip-guide', tab: 'hotels' },
+    { key: 'history', label: 'History', target: 'trip-guide', tab: 'history' },
+    { key: 'chapters', label: 'Chapters', target: 'itinerary' },
+    ...(!hasPosts ? [{ key: 'posts', label: 'Posts', target: 'posts' }] : []),
+    { key: 'follow', label: 'Follow', target: 'follow' },
+  ];
+  const roadTripJump: JumpItem[] = [
+    { key: 'overview', label: 'Overview', target: 'trip-overview' },
+    { key: 'map', label: 'Map', target: 'interactive-route-map' },
+    { key: 'chapters', label: 'Chapters', target: 'chapters' },
+    { key: 'numbers', label: 'By the Numbers', target: 'by-the-numbers' },
+    { key: 'follow', label: 'Follow', target: 'follow' },
+  ];
 
   return (
     <div>
@@ -100,9 +122,41 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
           </div>
       </section>
 
-      {slug === 'thailand-2027' && <ThailandItinerary />}
+      {(isThailand || isInteractiveRoadTrip) && (
+        <TripJumpBar items={isThailand ? thailandJump : roadTripJump} />
+      )}
 
-      {isInteractiveRoadTrip ? (
+      {/* Once Thailand stories are posted, the newest ones lead the page. */}
+      {isThailand && hasPosts && (
+        <section id="posts" aria-labelledby="latest-thailand-heading" className="trip-anchor max-w-5xl mx-auto px-6 pt-12">
+          <p className="text-sm tracking-[0.3em] uppercase text-center mb-3" style={{ color: 'var(--accent)' }}>
+            Fresh From the Road
+          </p>
+          <h2
+            id="latest-thailand-heading"
+            className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl text-center mb-8"
+            style={{ color: 'var(--heading-color)' }}
+          >
+            Latest from Thailand
+          </h2>
+          <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {newestFirst.map((post) => (
+              <PostCard
+                key={post.slug}
+                title={post.title}
+                slug={post.slug}
+                date={post.date}
+                excerpt={post.excerpt}
+                image={post.images[0]}
+              />
+            ))}
+          </StaggerGrid>
+        </section>
+      )}
+
+      {isThailand && <ThailandItinerary />}
+
+      {isThailand && hasPosts ? null : isInteractiveRoadTrip ? (
         <RoadTripSummary
           tripSlug={slug}
           posts={posts.map((p) => ({
@@ -116,7 +170,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
         />
       ) : (
         /* Post Grid */
-        <div className="max-w-5xl mx-auto px-6 py-16">
+        <div id={isThailand ? 'posts' : undefined} className={`max-w-5xl mx-auto px-6 py-16${isThailand ? ' trip-anchor' : ''}`}>
           {posts.length === 0 ? (
             <div className="text-center max-w-xl mx-auto py-8">
               <p className="text-sm tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--accent)' }}>

@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { TRIP_GUIDE_TAB_EVENT, type TripGuideTab } from '@/components/TripJumpBar';
 import ThailandHistory from '@/components/ThailandHistory';
 import { ThailandFlights, ThailandStays } from '@/components/ThailandFlightsStays';
 import ThailandFollowTeaser from '@/components/ThailandFollowTeaser';
@@ -283,7 +284,7 @@ function ChapterCard({
     <article
       ref={registerRef}
       id={`chapter-${chapter.id}`}
-      className="scroll-mt-44 md:scroll-mt-48 rounded-2xl border overflow-hidden transition-shadow"
+      className="trip-anchor-deep rounded-2xl border overflow-hidden transition-shadow"
       style={{
         background: 'var(--card-bg)',
         borderColor: highlighted || featured ? 'var(--accent)' : 'var(--card-border)',
@@ -434,7 +435,7 @@ function MotorcycleSpotlight() {
   return (
     <section
       id="motorcycle-spotlight"
-      className="scroll-mt-24 relative overflow-hidden rounded-3xl border px-5 py-8 md:px-10 md:py-12"
+      className="trip-anchor relative overflow-hidden rounded-3xl border px-5 py-8 md:px-10 md:py-12"
       style={{
         borderColor: 'rgba(var(--accent-rgb), 0.45)',
         background:
@@ -603,7 +604,7 @@ function ReaderGuide() {
     links: c.places.flatMap((p) => (p.links ?? []).map((l) => ({ ...l, place: p.name }))),
   }));
   return (
-    <section id="reader-guide" className="scroll-mt-28">
+    <section id="reader-guide" className="trip-anchor">
       <p className="text-xs tracking-[0.3em] uppercase text-center" style={{ color: 'var(--accent)' }}>
         Explore Along With Us
       </p>
@@ -665,6 +666,131 @@ function ReaderGuide() {
   );
 }
 
+const GUIDE_TABS: { id: TripGuideTab; label: string; emoji: string; hash: string }[] = [
+  { id: 'flights', label: 'Flights', emoji: '✈️', hash: 'track-us-in-the-air' },
+  { id: 'hotels', label: 'Hotels', emoji: '🏨', hash: 'where-were-staying' },
+  { id: 'history', label: 'History', emoji: '🏯', hash: 'thailand-history' },
+];
+
+/**
+ * Tabbed Trip Guide: Flights · Hotels · History & Culture, right below the route map.
+ * All three panels stay mounted (inactive ones are hidden) so every detail is preserved.
+ */
+function ThailandTripGuide() {
+  const [tab, setTab] = useState<TripGuideTab>('flights');
+  const tabRefs = useRef<Partial<Record<TripGuideTab, HTMLButtonElement | null>>>({});
+
+  useEffect(() => {
+    const onTab = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab: TripGuideTab }>).detail;
+      if (detail && GUIDE_TABS.some((t) => t.id === detail.tab)) setTab(detail.tab);
+    };
+    window.addEventListener(TRIP_GUIDE_TAB_EVENT, onTab);
+
+    // Deep links such as #thailand-history or #where-were-staying open the matching tab.
+    const fromHash = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash) return;
+      const match = GUIDE_TABS.find((t) => t.hash === hash || hash.startsWith(t.hash + '-') || (t.id === 'flights' && hash.startsWith('flights-')));
+      if (!match) return;
+      setTab(match.id);
+      window.setTimeout(() => {
+        const el = document.getElementById(hash) ?? document.getElementById('trip-guide');
+        (hash === match.hash ? document.getElementById('trip-guide') : el)?.scrollIntoView({ block: 'start' });
+      }, 80);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => {
+      window.removeEventListener(TRIP_GUIDE_TAB_EVENT, onTab);
+      window.removeEventListener('hashchange', fromHash);
+    };
+  }, []);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = GUIDE_TABS[(i + (e.key === 'ArrowRight' ? 1 : GUIDE_TABS.length - 1)) % GUIDE_TABS.length].id;
+    setTab(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  return (
+    <div id="trip-guide" className="trip-anchor pt-14 md:pt-16">
+      <div className="max-w-6xl mx-auto px-5 md:px-6">
+        <p className="text-xs tracking-[0.3em] uppercase text-center" style={{ color: 'var(--accent)' }}>
+          Trip Guide
+        </p>
+        <h2
+          className="font-[family-name:var(--font-playfair)] text-2xl md:text-4xl text-center mt-2 mb-5"
+          style={{ color: 'var(--heading-color)' }}
+        >
+          Flights, Hotels &amp; History
+        </h2>
+        <div
+          role="tablist"
+          aria-label="Trip guide sections"
+          className="trip-guide-tabs mx-auto grid max-w-xl grid-cols-3 gap-1 rounded-full p-1"
+        >
+          {GUIDE_TABS.map((t, i) => {
+            const on = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                ref={(el) => {
+                  tabRefs.current[t.id] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`trip-guide-tab-${t.id}`}
+                aria-selected={on}
+                aria-controls={`trip-guide-panel-${t.id}`}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setTab(t.id)}
+                onKeyDown={(e) => onKeyDown(e, i)}
+                className="trip-guide-tab inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-sm font-semibold sm:text-base"
+              >
+                <span aria-hidden="true">{t.emoji}</span>
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div
+        role="tabpanel"
+        id="trip-guide-panel-flights"
+        aria-labelledby="trip-guide-tab-flights"
+        hidden={tab !== 'flights'}
+        className="trip-guide-panel"
+      >
+        <ThailandFlights />
+      </div>
+      <div
+        role="tabpanel"
+        id="trip-guide-panel-hotels"
+        aria-labelledby="trip-guide-tab-hotels"
+        hidden={tab !== 'hotels'}
+        className="trip-guide-panel"
+      >
+        <ThailandStays />
+      </div>
+      <div
+        role="tabpanel"
+        id="trip-guide-panel-history"
+        aria-labelledby="trip-guide-tab-history"
+        hidden={tab !== 'history'}
+        className="trip-guide-panel"
+      >
+        <div className="max-w-5xl mx-auto px-5 md:px-6 pt-10">
+          <ThailandHistory />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ThailandItinerary() {
   const [chapterFilter, setChapterFilter] = useState<ChapterId | 'all'>('all');
   const [vibe, setVibe] = useState<Vibe | null>(null);
@@ -672,6 +798,22 @@ export default function ThailandItinerary() {
   const [activeStop, setActiveStop] = useState<StopId | null>(null);
   const [highlight, setHighlight] = useState<ChapterId | null>(null);
   const refs = useRef<Partial<Record<ChapterId, HTMLElement | null>>>({});
+  const filterRef = useRef<HTMLDivElement>(null);
+
+  // Publish the sticky chapter-filter height so chapter cards scroll clear of it.
+  useEffect(() => {
+    const el = filterRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty('--trip-filter-h', `${Math.round(el.getBoundingClientRect().height)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--trip-filter-h');
+    };
+  }, []);
 
   const visible = useMemo(() => {
     return CHAPTERS.filter((c) => {
@@ -718,7 +860,7 @@ export default function ThailandItinerary() {
   return (
     <div>
       {/* Overview */}
-      <section className="max-w-6xl mx-auto px-5 md:px-6 pt-14 md:pt-20">
+      <section id="map" className="trip-anchor max-w-6xl mx-auto px-5 md:px-6 pt-14 md:pt-20">
         <p className="text-xs tracking-[0.3em] uppercase text-center" style={{ color: 'var(--accent)' }}>
           Our Route · Dec 24, 2026 – Jan 26, 2027
         </p>
@@ -787,16 +929,15 @@ export default function ThailandItinerary() {
         </div>
       </section>
 
-      <ThailandFlights />
-
-      <ThailandStays />
+      <ThailandTripGuide />
 
       <ThailandFollowTeaser />
 
       {/* Filters + chapters */}
-      <section id="itinerary" className="max-w-4xl mx-auto px-5 md:px-6 pt-16 scroll-mt-24">
+      <section id="itinerary" className="trip-anchor max-w-4xl mx-auto px-5 md:px-6 pt-16">
         <div
-          className="sticky top-16 md:top-20 z-20 -mx-2 px-2 py-3 rounded-2xl backdrop-blur"
+          ref={filterRef}
+          className="trip-sticky-under-jump sticky z-20 -mx-2 px-2 py-3 rounded-2xl backdrop-blur"
           style={{ background: 'var(--nav-bg)' }}
         >
           <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]" role="group" aria-label="Filter by chapter">
@@ -907,10 +1048,6 @@ export default function ThailandItinerary() {
 
       <div className="max-w-5xl mx-auto px-5 md:px-6 pt-16">
         <MotorcycleSpotlight />
-      </div>
-
-      <div className="max-w-5xl mx-auto px-5 md:px-6 pt-16">
-        <ThailandHistory />
       </div>
 
       <div className="max-w-5xl mx-auto px-5 md:px-6 pt-16">

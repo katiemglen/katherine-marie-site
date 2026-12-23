@@ -651,3 +651,62 @@ img[loading="lazy"] {
   color: #1a1208;
   box-shadow: 0 6px 20px rgba(232, 168, 56, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+/* ── Trip page "Jump To" bar + Thailand Trip Guide tabs (Dec 22, 2026) ── */
+:root { --trip-jump-h: 56px; }
+.trip-anchor { scroll-margin-top: calc(56px + var(--trip-jump-h, 0px) + 14px); }
+.trip-anchor-deep { scroll-margin-top: calc(56px + var(--trip-jump-h, 0px) + var(--trip-filter-h, 104px) + 14px); }
+.trip-sticky-under-jump { top: calc(56px + var(--trip-jump-h, 0px)); }
+
+.trip-jump-bar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.32);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.trip-jump-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.trip-jump-row::-webkit-scrollbar { display: none; }
+.trip-jump-label { color: var(--accent); }
+.trip-jump-pill {
+  min-height: 38px;
+  cursor: pointer;
+  color: var(--heading-color);
+  border-color: rgba(var(--accent-rgb), 0.38);
+  background: rgba(var(--accent-rgb), 0.07);
+}
+.trip-jump-pill:hover { background: rgba(var(--accent-rgb), 0.16); }
+.trip-jump-pill.is-active {
+  background: linear-gradient(135deg, #d9a441 0%, #c4882a 100%);
+  border-color: #c4882a;
+  color: #fffaf0;
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.35);
+}
+.trip-jump-pill:focus-visible, .trip-guide-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.trip-guide-tabs {
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+}
+.trip-guide-tab {
+  cursor: pointer;
+  min-height: 44px;
+  color: var(--muted-text);
+  border: 1px solid transparent;
+}
+.trip-guide-tab:hover { color: var(--heading-color); background: rgba(var(--accent-rgb), 0.10); }
+.trip-guide-tab[aria-selected="true"] {
+  color: #2c2418;
+  background: linear-gradient(135deg, #f3d58a 0%, #e2b354 55%, #d4a23f 100%);
+  border-color: rgba(184, 138, 48, 0.6);
+  box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.30);
+}
+[data-theme="dark"] .trip-guide-tab[aria-selected="true"] {
+  color: #1f1709;
+  background: linear-gradient(135deg, #f1cf7c 0%, #e0ad45 55%, #c9912f 100%);
+}
