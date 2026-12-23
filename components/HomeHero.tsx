@@ -8,6 +8,7 @@ import Link from 'next/link';
 interface HeroSlide {
   image: string;
   slug: string;
+  href?: string;
 }
 
 interface HomeHeroProps {
@@ -36,7 +37,7 @@ export default function HomeHero({ slides }: HomeHeroProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: 'easeInOut' }}
         >
-          <Link href={`/posts/${slides[current].slug}`} className="block w-full h-full">
+          <Link href={slides[current].href ?? `/posts/${slides[current].slug}`} className="block w-full h-full">
             <motion.img
               src={slides[current].image}
               alt=""

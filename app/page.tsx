@@ -12,15 +12,26 @@ import FloatingEmoji from "@/components/FloatingEmoji";
 export default function Home() {
   const posts = getAllPosts();
 
-  // Hero slides — image + linked post slug
+  // Hero slides — image + linked post slug (optional href for non-post pages).
+  // 17 photos: 10 new vibrant picks (Dec 22, 2026) interleaved with the original 7.
   const heroSlides = [
+    { image: r2Image('/thailand-2027/cover-panoramic-cliffs.jpg'), slug: 'thailand-2027', href: '/trips/thailand-2027' },
     { image: r2Image('/images/peggys-cove/20190509_125233.jpg'), slug: 'peggys-cove' },
+    { image: r2Image('/images/austin-texas-is-green/20190408_172137.jpg'), slug: 'austin-texas-is-green' },
     { image: r2Image('/images/not-a-typical-new-year-celebration/20161231_153440.jpg'), slug: 'not-a-typical-new-year-celebration' },
+    { image: r2Image('/images/welcome-to-the-gilded-age/20190426_135133.jpg'), slug: 'welcome-to-the-gilded-age' },
     { image: r2Image('/images/austin-texas-is-green/20190408_172125.jpg'), slug: 'austin-texas-is-green' },
+    { image: r2Image('/images/florida-keys-day-trip/20190420_151216.jpg'), slug: 'florida-keys-day-trip' },
     { image: r2Image('/images/old-city-of-quebec/20190510_170139.jpg'), slug: 'old-city-of-quebec' },
+    { image: r2Image('/images/trapped-on-a-mountain/20170102_1326401.jpg'), slug: 'trapped-on-a-mountain' },
     { image: r2Image('/images/maine-lobster/20190505_120611.jpg'), slug: 'maine-lobster' },
+    { image: r2Image('/images/easter-sunday/20190421_175348.jpg'), slug: 'easter-sunday' },
     { image: r2Image('/images/maine-lobster/20190505_171247.jpg'), slug: 'maine-lobster' },
+    { image: r2Image('/images/st-augustine-beaches/20190422_143347-1.jpg'), slug: 'st-augustine-beaches' },
     { image: r2Image('/images/hot-showers-in-acadia-national-park/20190507_135232.jpg'), slug: 'hot-showers-in-acadia-national-park' },
+    { image: r2Image('/images/welcome-to-savannah/20190423_111333.jpg'), slug: 'welcome-to-savannah' },
+    { image: r2Image('/images/that-is-what-mountains-look-like/20161219_150101.jpg'), slug: 'that-is-what-mountains-look-like' },
+    { image: r2Image('/images/easter-sunday/20190421_183216.jpg'), slug: 'easter-sunday' },
   ];
 
   // Trip panels
