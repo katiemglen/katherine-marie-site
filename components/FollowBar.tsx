@@ -50,7 +50,7 @@ export default function FollowBar() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Left */}
           <div className="text-center md:text-left">
-            <p className="follow-gold-eyebrow text-[11px] tracking-[0.3em] uppercase">✦ Never miss the next mile</p>
+            <p className="follow-gold-eyebrow text-[11px] tracking-[0.3em] uppercase">🛤️ Never miss the next mile</p>
             <h3 className="follow-gold-heading font-[family-name:var(--font-playfair)] text-2xl md:text-3xl font-bold mt-2">
               Follow the Journey
             </h3>
