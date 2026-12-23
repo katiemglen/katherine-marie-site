@@ -568,3 +568,86 @@ img[loading="lazy"] {
     grid-template-columns: repeat(2, 1fr) !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   FOLLOW THE JOURNEY — bottom bar in warm gold hues
+   Light = soft cream / champagne; Dark = warm espresso
+   ═══════════════════════════════════════════════════════════ */
+.follow-gold-card {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgba(196, 136, 42, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(212, 168, 83, 0.18) 0%, transparent 65%),
+    linear-gradient(135deg, #fbf4e3 0%, #f5e8cc 50%, #efdcb6 100%);
+  border-color: rgba(184, 138, 48, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 18px 44px rgba(153, 107, 29, 0.14);
+}
+.follow-gold-eyebrow { color: #9a6a17; }
+.follow-gold-heading { color: #2c2418; }
+.follow-gold-body { color: #6b5c45; }
+.follow-gold-error { color: #9a4a1f; }
+.follow-gold-btn {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: rgba(184, 138, 48, 0.45);
+  color: #3a2c16;
+}
+.follow-gold-btn:hover { background: rgba(212, 168, 83, 0.22); border-color: rgba(184, 138, 48, 0.7); }
+.follow-gold-tips {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(184, 138, 48, 0.3);
+  color: #5a4c36;
+}
+.follow-gold-input {
+  background: rgba(255, 253, 248, 0.92);
+  border-color: rgba(184, 138, 48, 0.4);
+  color: #2c2418;
+}
+.follow-gold-input::placeholder { color: rgba(74, 60, 38, 0.5); }
+.follow-gold-input:focus {
+  border-color: #c4882a;
+  box-shadow: 0 0 0 3px rgba(196, 136, 42, 0.22);
+}
+.follow-gold-cta {
+  background: linear-gradient(135deg, #d9a441 0%, #c4882a 55%, #a8721f 100%);
+  color: #1f1508;
+  box-shadow: 0 6px 18px rgba(168, 114, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] .follow-gold-card {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgba(212, 168, 83, 0.20) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(232, 168, 56, 0.12) 0%, transparent 65%),
+    linear-gradient(135deg, #221a11 0%, #1a140d 50%, #140f0a 100%);
+  border-color: rgba(212, 168, 83, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 196, 0.08), 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 40px rgba(212, 168, 83, 0.08);
+}
+[data-theme="dark"] .follow-gold-eyebrow { color: #e8b95a; }
+[data-theme="dark"] .follow-gold-heading { color: #f8efdc; }
+[data-theme="dark"] .follow-gold-body { color: #cbbd9f; }
+[data-theme="dark"] .follow-gold-error { color: #f0b36a; }
+[data-theme="dark"] .follow-gold-btn {
+  background: rgba(212, 168, 83, 0.08);
+  border-color: rgba(212, 168, 83, 0.42);
+  color: #f1e3c4;
+}
+[data-theme="dark"] .follow-gold-btn:hover { background: rgba(212, 168, 83, 0.18); border-color: rgba(232, 185, 90, 0.7); }
+[data-theme="dark"] .follow-gold-tips {
+  background: rgba(212, 168, 83, 0.08);
+  border-color: rgba(212, 168, 83, 0.3);
+  color: #d6c8aa;
+}
+[data-theme="dark"] .follow-gold-input {
+  background: rgba(10, 8, 5, 0.55);
+  border-color: rgba(212, 168, 83, 0.38);
+  color: #f4ecdc;
+}
+[data-theme="dark"] .follow-gold-input::placeholder { color: rgba(220, 205, 175, 0.55); }
+[data-theme="dark"] .follow-gold-input:focus {
+  border-color: #e8b95a;
+  box-shadow: 0 0 0 3px rgba(232, 168, 56, 0.25);
+}
+[data-theme="dark"] .follow-gold-cta {
+  background: linear-gradient(135deg, #f0c46a 0%, #e0a93f 55%, #c98f2c 100%);
+  color: #1a1208;
+  box-shadow: 0 6px 20px rgba(232, 168, 56, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}

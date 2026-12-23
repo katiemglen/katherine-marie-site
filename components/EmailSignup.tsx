@@ -45,7 +45,7 @@ export default function EmailSignup({ variant = "light" }: { variant?: Variant }
   if (status === "done") {
     return (
       <p
-        className={`text-sm font-medium leading-relaxed ${glass ? "text-white" : "text-[#81B29A]"}`}
+        className={`text-sm font-medium leading-relaxed ${glass ? "follow-gold-eyebrow" : "text-[#81B29A]"}`}
         role="status"
         aria-live="polite"
       >
@@ -71,7 +71,7 @@ export default function EmailSignup({ variant = "light" }: { variant?: Variant }
           required
           className={
             glass
-              ? "flex-1 min-w-0 px-5 py-3 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 text-white placeholder:text-white/60 outline-none focus:border-white/60"
+              ? "follow-gold-input flex-1 min-w-0 px-5 py-3 rounded-2xl border outline-none transition-colors"
               : "flex-1 min-w-0 px-5 py-3 rounded-2xl bg-white border-2 border-[#3D405B]/15 text-[#3D405B] placeholder:text-[#3D405B]/40 outline-none focus:border-[#E07A5F]/60"
           }
         />
@@ -91,7 +91,7 @@ export default function EmailSignup({ variant = "light" }: { variant?: Variant }
           disabled={status === "sending"}
           className={
             glass
-              ? "px-6 py-3 rounded-2xl bg-white text-[#3D405B] font-semibold hover:bg-white/90 transition-colors cursor-pointer disabled:opacity-70 whitespace-nowrap"
+              ? "follow-gold-cta px-6 py-3 rounded-2xl font-semibold transition-opacity hover:opacity-90 cursor-pointer disabled:opacity-70 whitespace-nowrap"
               : "px-6 py-3 rounded-2xl bg-gradient-to-r from-[#E07A5F] to-[#81B29A] text-white font-semibold hover:shadow-lg transition-shadow cursor-pointer disabled:opacity-70 whitespace-nowrap"
           }
         >
@@ -100,7 +100,7 @@ export default function EmailSignup({ variant = "light" }: { variant?: Variant }
       </div>
       <p
         className={`mt-2 min-h-[1.25rem] text-sm leading-relaxed ${
-          status === "error" ? (glass ? "text-white" : "text-[#E07A5F]") : "opacity-0"
+          status === "error" ? (glass ? "follow-gold-error" : "text-[#E07A5F]") : "opacity-0"
         }`}
         role="status"
         aria-live="polite"
