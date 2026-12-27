@@ -8,6 +8,7 @@ import RecentStrip from "@/components/RecentStrip";
 import ClosingCTA from "@/components/ClosingCTA";
 import KatieQuotes from "@/components/KatieQuotes";
 import FloatingEmoji from "@/components/FloatingEmoji";
+import SubscribeSection from "@/components/SubscribeSection";
 
 export default function Home() {
   const posts = getAllPosts();
@@ -104,6 +105,8 @@ export default function Home() {
       <FloatingEmoji emoji={['🗺️', '🚗', '✨']}>
         <HomeHero slides={heroSlides} />
       </FloatingEmoji>
+      {/* Subscribe form right under the cover/hero photo (Dec 28, 2026) */}
+      <SubscribeSection />
       <FloatingEmoji emoji={['🐘', '🛕', '🌺']}>
         <TripSplitScreen
           columns={1}

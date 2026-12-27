@@ -4,6 +4,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NAME_MAX = 80;
 
 // Simple in-memory throttle per server instance (best effort, no database).
 const hits = new Map<string, number[]>();
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid_request", message: "Please enter your email address." }, { status: 400 });
   }
 
-  const raw = (body as { email?: unknown; company?: unknown }) || {};
+  const raw = (body as { email?: unknown; first_name?: unknown; last_name?: unknown; company?: unknown }) || {};
   // Honeypot field: bots fill it, people never see it.
   if (typeof raw.company === "string" && raw.company.trim() !== "") {
     return NextResponse.json({ ok: true, message: "You're on the list!" });
@@ -64,6 +65,27 @@ export async function POST(request: Request) {
   if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
     return NextResponse.json(
       { ok: false, error: "invalid_email", message: "Hmm, that email doesn't look quite right. Please check it and try again." },
+      { status: 400 }
+    );
+  }
+
+  // First and last name are required so Katie knows who each subscriber is.
+  const firstName = typeof raw.first_name === "string" ? raw.first_name.trim() : "";
+  const lastName = typeof raw.last_name === "string" ? raw.last_name.trim() : "";
+  if (!firstName || !lastName || firstName.length > NAME_MAX || lastName.length > NAME_MAX) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "invalid_name",
+        message:
+          !firstName && !lastName
+            ? "Please enter your first and last name."
+            : !firstName
+              ? "Please enter your first name."
+              : !lastName
+                ? "Please enter your last name."
+                : "Please use a shorter first and last name.",
+      },
       { status: 400 }
     );
   }
@@ -93,7 +115,7 @@ export async function POST(request: Request) {
     const res = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ email, unsubscribed: false }),
+      body: JSON.stringify({ email, first_name: firstName, last_name: lastName, unsubscribed: false }),
     });
 
     if (res.ok) {

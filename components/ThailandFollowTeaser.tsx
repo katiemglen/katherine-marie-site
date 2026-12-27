@@ -9,6 +9,8 @@ import { useState, FormEvent } from "react";
  * Uses theme CSS variables so it looks right in dark and light mode.
  */
 export default function ThailandFollowTeaser() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -17,19 +19,28 @@ export default function ThailandFollowTeaser() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (status === "sending") return;
+    const first = firstName.trim();
+    const last = lastName.trim();
+    if (!first || !last) {
+      setStatus("error");
+      setMessage(!first && !last ? "Please enter your first and last name." : !first ? "Please enter your first name." : "Please enter your last name.");
+      return;
+    }
     setStatus("sending");
     setMessage("");
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, company }),
+        body: JSON.stringify({ email, first_name: first, last_name: last, company }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
       if (res.ok && data.ok) {
         setStatus("done");
         setMessage(data.message || "You're on the list! We'll email you when a new story is posted. 💌");
         setEmail("");
+        setFirstName("");
+        setLastName("");
       } else {
         setStatus("error");
         setMessage(data.message || "Sorry, we couldn't sign you up right now. Please try again in a bit.");
@@ -81,6 +92,48 @@ export default function ThailandFollowTeaser() {
             </p>
           ) : (
             <form onSubmit={onSubmit} className="w-full" noValidate>
+              <div className="flex flex-row gap-2 items-stretch justify-center mb-2">
+                <label className="sr-only" htmlFor="thailand-mid-follow-first">
+                  First name
+                </label>
+                <input
+                  id="thailand-mid-follow-first"
+                  name="first_name"
+                  type="text"
+                  autoComplete="given-name"
+                  placeholder="First name"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  required
+                  maxLength={80}
+                  className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl border text-base outline-none transition-colors focus:border-[var(--accent)]"
+                  style={{
+                    background: "var(--background)",
+                    borderColor: "rgba(var(--accent-rgb), 0.35)",
+                    color: "var(--foreground)",
+                  }}
+                />
+                <label className="sr-only" htmlFor="thailand-mid-follow-last">
+                  Last name
+                </label>
+                <input
+                  id="thailand-mid-follow-last"
+                  name="last_name"
+                  type="text"
+                  autoComplete="family-name"
+                  placeholder="Last name"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  required
+                  maxLength={80}
+                  className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl border text-base outline-none transition-colors focus:border-[var(--accent)]"
+                  style={{
+                    background: "var(--background)",
+                    borderColor: "rgba(var(--accent-rgb), 0.35)",
+                    color: "var(--foreground)",
+                  }}
+                />
+              </div>
               <div className="flex flex-row gap-2 items-stretch justify-center">
                 <label className="sr-only" htmlFor="thailand-mid-follow-email">
                   Your email address
