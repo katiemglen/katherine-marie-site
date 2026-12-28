@@ -1,10 +1,10 @@
-import { getAllPosts, getPostMood } from '@/lib/posts';
+import { getAllPosts, getPostMood, withThailandStoryOrder } from '@/lib/posts';
 import MoodsBrowser from './MoodsBrowser';
 
 export const metadata = { title: 'Browse by Mood — Katherine Marie' };
 
 export default function MoodsPage() {
-  const posts = getAllPosts().map(p => {
+  const posts = withThailandStoryOrder(getAllPosts()).map(p => {
     const mood = getPostMood(p);
     return {
       slug: p.slug,

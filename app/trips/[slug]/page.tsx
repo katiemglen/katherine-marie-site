@@ -1,6 +1,7 @@
-import { getTripBySlug, TRIPS, getPostsByCategory } from "@/lib/posts";
+import { getTripBySlug, TRIPS, getPostsByCategory, getThailandPostsInStoryOrder, getThailandChapters } from "@/lib/posts";
 import { r2Image } from "@/lib/r2";
 import PostCard from "@/components/PostCard";
+import ThailandChapters from "@/components/ThailandChapters";
 import { StaggerGrid } from "@/components/AnimatedLanding";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,10 +44,10 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   const isInteractiveRoadTrip = slug === 'east-coast-2019' || slug === 'west-coast-2016';
   const isThailand = slug === 'thailand-2027';
   const hasPosts = posts.length > 0;
-  const newestFirst = [...posts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const thailandInStoryOrder = isThailand ? getThailandPostsInStoryOrder() : [];
 
   const thailandJump: JumpItem[] = [
-    ...(hasPosts ? [{ key: 'latest', label: 'Latest Posts', target: 'posts' }] : []),
+    ...(hasPosts ? [{ key: 'latest', label: 'Stories', target: 'posts' }] : []),
     { key: 'map', label: 'Map', target: 'map' },
     { key: 'flights', label: 'Flights', target: 'trip-guide', tab: 'flights' },
     { key: 'hotels', label: 'Hotels', target: 'trip-guide', tab: 'hotels' },
@@ -126,7 +127,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
         <TripJumpBar items={isThailand ? thailandJump : roadTripJump} />
       )}
 
-      {/* Once Thailand stories are posted, the newest ones lead the page. */}
+      {/* Thailand stories are shown in the order the trip happened. */}
       {isThailand && hasPosts && (
         <section id="posts" aria-labelledby="latest-thailand-heading" className="trip-anchor max-w-5xl mx-auto px-6 pt-12">
           <p className="text-sm tracking-[0.3em] uppercase text-center mb-3" style={{ color: 'var(--accent)' }}>
@@ -137,20 +138,28 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl text-center mb-8"
             style={{ color: 'var(--heading-color)' }}
           >
-            Latest from Thailand
+            Our Thailand Story
           </h2>
-          <StaggerGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {newestFirst.map((post) => (
-              <PostCard
-                key={post.slug}
-                title={post.title}
-                slug={post.slug}
-                date={post.date}
-                excerpt={post.excerpt}
-                image={post.images[0]}
-              />
-            ))}
-          </StaggerGrid>
+          <ThailandChapters
+            chapters={getThailandChapters().map((chapter) => ({
+              location: chapter.location,
+              posts: chapter.posts.map((post) => {
+                const day = post.title.match(/\bDay\s+(\d+)\b/i);
+                const badge = post.slug === "hello-from-thailand"
+                  ? "Arrival"
+                  : day
+                    ? "Day " + day[1]
+                    : "Story " + (thailandInStoryOrder.indexOf(post) + 1);
+                return {
+                  slug: post.slug,
+                  title: post.title,
+                  date: post.date,
+                  image: post.images[0],
+                  badge,
+                };
+              }),
+            }))}
+          />
         </section>
       )}
 

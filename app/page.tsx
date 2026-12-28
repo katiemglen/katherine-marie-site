@@ -1,4 +1,4 @@
-import { getAllPosts, TRIPS, getPostMood } from "@/lib/posts";
+import { getAllPosts, TRIPS, getPostMood, withThailandStoryOrder } from "@/lib/posts";
 import { wpImage, IMG_SIZES } from "@/lib/optimizeImage";
 import { r2Image } from "@/lib/r2";
 import HomeHero from "@/components/HomeHero";
@@ -89,7 +89,8 @@ export default function Home() {
   }).filter(Boolean) as Array<{ slug: string; title: string; image: string; mood: { emoji: string; label: string } }>;
 
   // Recent posts — last 15
-  const recent = [...posts].reverse().slice(0, 15).map((p) => ({
+  // Select the 15 most recent posts, then show the Thailand stories in trip order.
+  const recent = withThailandStoryOrder([...posts].reverse().slice(0, 15)).map((p) => ({
     slug: p.slug,
     title: p.title,
     date: p.date,

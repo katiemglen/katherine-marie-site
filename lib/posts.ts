@@ -6,6 +6,10 @@ export interface Post {
   id: string;
   title: string;
   date: string;
+  // Optional date used only for reading order, when a story was published after a later day of the trip.
+  story_date?: string;
+  // Location used to group Thailand stories into chapters, e.g. "Bangkok" or "Chiang Mai".
+  location?: string;
   slug: string;
   link: string;
   status: string;
@@ -38,6 +42,46 @@ export function getPostBySlug(slug: string): Post | undefined {
 
 export function getPostsByCategory(category: string): Post[] {
   return getAllPosts().filter((p) => p.categories.includes(category));
+}
+
+const isThailandPost = (p: Post) => p.categories.includes("Thailand 2027");
+
+export function getThailandPostsInStoryOrder(): Post[] {
+  return getAllPosts()
+    .filter(isThailandPost)
+    .sort((a, b) => {
+      const diff = new Date(a.story_date || a.date).getTime() - new Date(b.story_date || b.date).getTime();
+      return diff || (Number(a.id) - Number(b.id)) || a.slug.localeCompare(b.slug);
+    });
+}
+
+export interface ThailandChapter {
+  location: string;
+  posts: Post[];
+}
+
+// Consecutive stories in the same location form a chapter. A later return to a
+// previous city starts a new chapter, preserving the order of the whole trip.
+export function getThailandChapters(): ThailandChapter[] {
+  const chapters: ThailandChapter[] = [];
+  for (const post of getThailandPostsInStoryOrder()) {
+    const previous = chapters[chapters.length - 1];
+    const location = (post.location || "").trim().replace(/\s+/g, " ") || previous?.location || "Thailand";
+    if (previous && previous.location.toLowerCase() === location.toLowerCase()) {
+      previous.posts.push(post);
+    } else {
+      chapters.push({ location, posts: [post] });
+    }
+  }
+  return chapters;
+}
+
+// Keep other trips in their existing positions and put Thailand stories in reading order.
+export function withThailandStoryOrder(list: Post[]): Post[] {
+  const selected = new Set(list.map((p) => p.slug));
+  const thailand = getThailandPostsInStoryOrder().filter((p) => selected.has(p.slug));
+  let i = 0;
+  return list.map((p) => isThailandPost(p) ? thailand[i++] : p);
 }
 
 export const TRIPS = [

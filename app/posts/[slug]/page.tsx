@@ -1,4 +1,4 @@
-import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { getAllPosts, getPostBySlug, withThailandStoryOrder } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import MagazinePost from "@/components/MagazinePost";
 import WestCoastTripStats from "@/components/WestCoastTripStats";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const posts = getAllPosts();
+  const posts = withThailandStoryOrder(getAllPosts());
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
