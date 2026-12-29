@@ -169,7 +169,7 @@ export default function MagazinePost({ post, next, prev }: Props) {
 
       {storySlides.length > 2 && (
         <motion.div
-          className="flex lg:hidden justify-center py-4"
+          className={post.categories.includes('Thailand 2027') ? "flex lg:hidden flex-col items-center justify-center py-4" : "flex lg:hidden justify-center py-4"}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.4 }}
@@ -185,8 +185,13 @@ export default function MagazinePost({ post, next, prev }: Props) {
               border: '1px solid var(--glass-border)',
             }}
           >
-            📖 Read as Story
+            {post.categories.includes('Thailand 2027') ? '📸 View Photo Slideshow' : '📖 Read as Story'}
           </button>
+          {post.categories.includes('Thailand 2027') && (
+            <p className="mt-2 px-4 text-center text-xs" style={{ color: 'var(--muted-text)' }}>
+              Tap to flip through the photos one at a time
+            </p>
+          )}
         </motion.div>
       )}
 
