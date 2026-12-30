@@ -50,7 +50,7 @@ export default function SubscribeSection() {
         </span>
 
         <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-[#3D405B] mb-4 leading-tight">
-          Follow Every Mile Has a Story
+          Follow Our Adventures
         </h2>
 
         <p className="text-[#3D405B]/60 max-w-xl mx-auto mb-6 leading-relaxed">
