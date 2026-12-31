@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/TripStatsImage";
 import { r2Image } from "@/lib/r2";
 import Link from "next/link";
 
