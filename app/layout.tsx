@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: "https://katherine-marie.com",
     description: "Travel stories from road trips across America and adventures abroad",
     type: "website",
-    images: ["/images/peggys-cove/20190509_125233.jpg"],
+    images: [r2Image("/images/peggys-cove/20190509_125233.jpg")],
   },
   twitter: {
     card: "summary_large_image",

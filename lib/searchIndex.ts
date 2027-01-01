@@ -1,4 +1,5 @@
 import postsData from '@/posts.json';
+import { r2Image } from '@/lib/r2';
 
 export interface SearchResult {
   slug: string;
@@ -60,7 +61,7 @@ function getIndex(): SearchEntry[] {
       slug: post.slug,
       title: post.title,
       date: post.date,
-      heroImage: post.images?.[0] || '',
+      heroImage: r2Image(post.images?.[0] || ''),
       searchText: rawText.toLowerCase(),
       rawText,
     };

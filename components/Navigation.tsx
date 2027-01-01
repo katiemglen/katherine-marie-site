@@ -6,7 +6,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from './ThemeProvider';
 import SiteWordmark from './SiteWordmark';
-import SearchOverlay, { useSearchShortcut } from './SearchOverlay';
+import dynamic from 'next/dynamic';
+import { useSearchShortcut } from './useSearchShortcut';
+
+// Loaded only when someone opens search, so the full-text search index
+// (about 1 MB of post text) is not downloaded on every page view.
+const SearchOverlay = dynamic(() => import('./SearchOverlay'), { ssr: false });
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -61,6 +66,11 @@ export default function Navigation() {
   const [scrollY, setScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  // Keep the search overlay mounted after its first open so its closing animation still plays.
+  const [searchLoaded, setSearchLoaded] = useState(false);
+  useEffect(() => {
+    if (searchOpen) setSearchLoaded(true);
+  }, [searchOpen]);
 
   useSearchShortcut(() => setSearchOpen(true));
 
@@ -192,7 +202,7 @@ export default function Navigation() {
         </motion.header>
 
         <MobileOverlay open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} theme={theme} toggleTheme={toggleTheme} onSearchOpen={() => { setMobileOpen(false); setSearchOpen(true); }} />
-        <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+        {searchLoaded && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}
       </>
     );
   }
@@ -287,7 +297,7 @@ export default function Navigation() {
       </header>
 
       <MobileOverlay open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} theme={theme} toggleTheme={toggleTheme} onSearchOpen={() => { setMobileOpen(false); setSearchOpen(true); }} />
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchLoaded && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

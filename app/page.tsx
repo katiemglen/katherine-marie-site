@@ -44,14 +44,14 @@ export default function Home() {
     {
       slug: 'east-coast-2019',
       title: '2019 East Coast Road Trip',
-      coverImage: wpImage(TRIPS[1].coverImage, IMG_SIZES.hero),
+      coverImage: r2Image(wpImage(TRIPS[1].coverImage, IMG_SIZES.hero)),
       postCount: ecPosts.length,
       days: 30,
     },
     {
       slug: 'west-coast-2016',
       title: '2016 West Coast Road Trip',
-      coverImage: wpImage(TRIPS[0].coverImage, IMG_SIZES.hero),
+      coverImage: r2Image(wpImage(TRIPS[0].coverImage, IMG_SIZES.hero)),
       postCount: wcPosts.length,
       days: 28,
     },

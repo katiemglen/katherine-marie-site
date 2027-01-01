@@ -1,5 +1,6 @@
 import { getAllPosts, getPostBySlug, withThailandStoryOrder } from "@/lib/posts";
 import { notFound } from "next/navigation";
+import { r2Image } from "@/lib/r2";
 import MagazinePost from "@/components/MagazinePost";
 import WestCoastTripStats from "@/components/WestCoastTripStats";
 import EastCoastTripStats from "@/components/EastCoastTripStats";
@@ -11,7 +12,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  const ogImage = post?.images?.[0] || "/images/peggys-cove/20190509_125233.jpg";
+  const ogImage = post?.images?.[0] || r2Image("/images/peggys-cove/20190509_125233.jpg");
   // images already transformed by r2Image in getAllPosts
   return {
     title: post?.title || "Post",
